@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0A6572">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A6572'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23F7F5F0' stroke-width='2.5' stroke-dasharray='3 3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23D9B65F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <title>Punto de partida circular · Mapa Circular</title>
 <style>
 :root{
@@ -53,13 +57,11 @@ body{
 /* ---------- lienzo ---------- */
 main{max-width:820px;margin:0 auto;padding:calc(104px + env(safe-area-inset-top,0px)) 24px calc(120px + env(safe-area-inset-bottom,0px))}
 #rail{padding-top:env(safe-area-inset-top,0px);height:calc(56px + env(safe-area-inset-top,0px))}
-.testbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#FFF4E5;color:#7a4b00;border-top:1px solid #f0d9b5;font:12.5px/1.4 "Inter","Helvetica Neue",Arial,sans-serif;text-align:center;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px))}
-.sumlist{display:flex;flex-direction:column;gap:8px;align-items:stretch}
-.sumlist .chip{text-align:left;white-space:normal;line-height:1.35}
+
 .covd>summary{list-style:none;cursor:pointer}
 .covd>summary::-webkit-details-marker{display:none}
-.covd>summary .cn::after{content:" ▸";color:var(--sello);font-size:12px}
-.covd[open]>summary .cn::after{content:" ▾"}
+.covd>summary .cn::before{content:"▸ ";color:var(--sello);font-size:17px;line-height:1;margin-right:6px}
+.covd[open]>summary .cn::before{content:"▾ "}
 .covl{padding:8px 0 12px 22px}
 #sumDet .why{margin-top:10px}
 .scene{display:none;animation:rise .5s cubic-bezier(.2,.7,.2,1)}
@@ -133,6 +135,8 @@ textarea{min-height:130px;resize:vertical;line-height:1.6}
   .states{width:100%;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .opt{width:100%}
 }
+/* v0.43 · objetivos táctiles de 44 px en pantallas táctiles o angostas (en v0.42 medían 35 px). */
+@media (pointer:coarse), (max-width:820px){.opt{min-height:44px}}
 .row.marked{background:rgba(14,124,139,.045)}
 .tally{margin-top:20px;font-size:14px;color:var(--ink-soft)}
 .tally b{color:var(--sello-d);font-weight:600}
@@ -211,7 +215,7 @@ textarea{min-height:130px;resize:vertical;line-height:1.6}
 .gap{
   background:var(--paper-2);border-left:2px solid var(--oro);padding:16px 20px;margin-bottom:12px;
 }
-.gap .lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--oro);font-weight:600;margin-bottom:5px}
+.gap .lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#806220;font-weight:600;margin-bottom:5px}
 
 /* ---------- priorización ---------- */
 .pick{
@@ -328,7 +332,6 @@ textarea{min-height:130px;resize:vertical;line-height:1.6}
    el margen superior que ocupa. En pantalla no se muestra. */
 #printhead{display:none}
 @media print{
-  .testbar{display:none!important}
   @page{margin:20mm 12mm 12mm}
   /* CRÍTICO · v0.23. Al pasar a medios de impresión, el navegador reevalúa las escenas y
      reinicia la animación «rise», que parte en opacity:0. La instantánea de impresión se toma
@@ -367,8 +370,6 @@ textarea{min-height:130px;resize:vertical;line-height:1.6}
 .star.on{color:var(--oro)}
 .star:focus-visible{outline:2px solid var(--sello);outline-offset:2px;border-radius:4px}
 .starend{font-size:12px;color:var(--ink-soft);margin-left:8px}
-.gatewarn{font-size:12.5px;color:var(--brasa);margin-top:4px}
-.gate.optin{border-color:var(--line);border-left-color:var(--oro);background:rgba(176,141,63,.05)}
 .opt-tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--oro);
   color:#fff;padding:1px 7px;border-radius:2px;margin-left:8px;font-weight:600;vertical-align:middle}
 .famrow{font-size:13px;color:var(--ink-soft);padding:4px 0;line-height:1.5}
@@ -428,17 +429,18 @@ textarea{min-height:130px;resize:vertical;line-height:1.6}
 .f2bridge{border:1px dashed var(--line);background:var(--paper-2);padding:20px 22px;margin-top:6px}
 .f2tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brasa);font-weight:600;margin-bottom:8px}
 
-/* ===== v0_34 · semáforo, nivel, pausas, portada ===== */
-:root{--sem1:#C75B39;--sem2:#D9A21B;--sem3:#7BA05B;--sem4:#2E7D5B;--semna:#B9B3A7}
-.adot.lv1,.mbar .seg.lv1,.mlegend .sw.lv1{background:var(--sem1)}
-.adot.lv2,.mbar .seg.lv2,.mlegend .sw.lv2{background:var(--sem2)}
-.adot.lv3,.mbar .seg.lv3,.mlegend .sw.lv3{background:var(--sem3)}
-.adot.lv4,.mbar .seg.lv4,.mlegend .sw.lv4{background:var(--sem4)}
-.opt[aria-pressed=true][data-v="1"]{background:var(--sem1);border-color:var(--sem1);color:#fff}
-.opt[aria-pressed=true][data-v="2"]{background:var(--sem2);border-color:var(--sem2);color:#fff}
-.opt[aria-pressed=true][data-v="3"]{background:var(--sem3);border-color:var(--sem3);color:#fff}
-.opt[aria-pressed=true][data-v="4"]{background:var(--sem4);border-color:var(--sem4);color:#fff}
+/* ===== nivel, profundidad, pausas, portada ===== */
+:root{--lv1:#A8D5DB;--lv2:#6DB4BE;--lv3:#237886;--lv4:#08414B;--lvna:#B9B3A7}
+.adot.lv1,.mbar .seg.lv1,.mlegend .sw.lv1{background:var(--lv1)}
+.adot.lv2,.mbar .seg.lv2,.mlegend .sw.lv2{background:var(--lv2)}
+.adot.lv3,.mbar .seg.lv3,.mlegend .sw.lv3{background:var(--lv3)}
+.adot.lv4,.mbar .seg.lv4,.mlegend .sw.lv4{background:var(--lv4)}
+.opt[aria-pressed=true][data-v="1"]{background:var(--lv1);border-color:var(--lv1);color:var(--ink)}
+.opt[aria-pressed=true][data-v="2"]{background:var(--lv2);border-color:var(--lv2);color:var(--ink)}
+.opt[aria-pressed=true][data-v="3"]{background:var(--lv3);border-color:var(--lv3);color:#fff}
+.opt[aria-pressed=true][data-v="4"]{background:var(--lv4);border-color:var(--lv4);color:#fff}
 .opt[aria-pressed=true][data-v="b"]{background:var(--sello);border-color:var(--sello);color:#fff}
+.opt[aria-pressed=true][data-v="v"]{background:var(--sello);border-color:var(--sello);color:#fff}
 .qbox{display:grid;gap:10px;margin:22px 0 8px}
 .qrow{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);padding:14px 16px;border-radius:4px}
 .qrow svg{flex:0 0 34px}
@@ -446,19 +448,13 @@ textarea{min-height:130px;resize:vertical;line-height:1.6}
 .qrow ul{margin:4px 0 0;padding-left:18px}
 .qrow li{margin:2px 0}
 .hero-ill{margin:18px 0 6px;max-width:520px}
-.semwrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.tl{display:flex;flex-direction:column;gap:7px;background:#1f2b29;padding:9px;border-radius:16px;flex:0 0 auto}
-.tl i{width:20px;height:20px;border-radius:50%;background:#3a4846;display:block}
-.tl i.r.on{background:var(--sem1);box-shadow:0 0 12px var(--sem1)}
-.tl i.a.on{background:var(--sem2);box-shadow:0 0 12px var(--sem2)}
-.tl i.v.on{background:var(--sem4);box-shadow:0 0 12px var(--sem4)}
-.tl.sm{padding:5px;gap:4px;border-radius:10px}.tl.sm i{width:11px;height:11px}
-.semtxt{flex:1;min-width:220px}
-.semtxt .h{font-size:17px;font-weight:600;margin-bottom:4px}
-.semcount{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
-.semcount div{background:#fff;padding:10px 8px;text-align:center;font-size:11.5px;color:var(--ink-soft)}
-.semcount b{display:block;font-size:22px;line-height:1.1}
-.scale{position:relative;height:14px;border-radius:8px;background:linear-gradient(90deg,var(--sem1),var(--sem2) 40%,var(--sem3) 68%,var(--sem4));margin:26px 0 8px}
+
+.proftxt{flex:1;min-width:220px}
+.proftxt .h{font-size:17px;font-weight:600;margin-bottom:4px}
+.lvcount{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.lvcount div{background:#fff;padding:10px 8px;text-align:center;font-size:11.5px;color:var(--ink-soft);border-top:4px solid var(--line)}
+.lvcount b{display:block;font-size:22px;line-height:1.1}
+.scale{position:relative;height:14px;border-radius:8px;background:linear-gradient(90deg,var(--lv1),var(--lv2) 40%,var(--lv3) 68%,var(--lv4));margin:26px 0 8px}
 .scale .mk{position:absolute;top:-9px;width:6px;height:32px;background:var(--ink);border-radius:3px;transform:translateX(-50%);transition:left 1.1s cubic-bezier(.3,.7,.2,1)}
 .scale .mk::after{content:attr(data-v);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:600;white-space:nowrap}
 .tramos{display:grid;grid-template-columns:repeat(5,1fr);font-size:10.5px;color:var(--ink-soft);text-align:center;gap:2px}
@@ -480,7 +476,7 @@ textarea{min-height:130px;resize:vertical;line-height:1.6}
 .offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 6px}
 .offer .ocard{background:#fff;border:1px solid var(--line);border-top:3px solid var(--sello);padding:16px 16px 14px;border-radius:4px}
 .offer .ocard h4{margin:8px 0 6px;font-size:16px}
-.rsem{display:flex;gap:14px;align-items:center;border:1px solid var(--line);padding:10px 12px;margin:4px 0 14px}
+.rprof{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);padding:10px 12px;margin:4px 0 14px}.rprof .mbar{flex:1 1 180px}
 @media print{.breakov{display:none!important}}
 
 /* ===== v0_36 · Mapa Circular · Punto de partida circular ===== */
@@ -491,8 +487,8 @@ textarea{min-height:130px;resize:vertical;line-height:1.6}
 @media (min-width:760px){.pw{display:flex}}
 .bajada{font-size:clamp(20px,3.2vw,27px);color:var(--sello-d);font-weight:500;margin:-4px 0 20px;letter-spacing:-.01em}
 .pwline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font:12px/1.3 "Inter","Helvetica Neue",Arial,sans-serif;color:var(--ink-soft)}
-.pwline img{height:34px;width:auto;display:block}
-.pwline img.pwsust{height:22px}
+.pwline img{height:72px;width:auto;display:block}
+.pwline img.pwsust{height:48px}
 .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0 12px}
 .trio .tc{background:#fff;border:1px solid var(--line);border-top:3px solid var(--sello);padding:14px 16px 12px;border-radius:4px}
 .trio .tc b{display:block;font:600 11.5px/1.2 "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sello-d);margin-bottom:7px}
@@ -505,22 +501,8 @@ textarea{min-height:130px;resize:vertical;line-height:1.6}
 .idea3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0 14px}
 .idea3 div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 16px;font-size:16px;line-height:1.4}
 .idea3 span{display:block;font:700 22px/1 Georgia,serif;color:var(--sello);margin-bottom:6px}
-.gq{background:#fff;border:1px solid var(--line);padding:16px 18px 14px;margin:0 0 12px;border-radius:4px}
-.gq .qq{font-size:17.5px;font-weight:600;line-height:1.3;margin-bottom:3px}
-.gq .qh{font-size:14px;color:var(--ink-soft);margin-bottom:11px}
-.gq .go{display:flex;gap:8px;flex-wrap:wrap}
-.gq .go .chip[aria-pressed=true][data-g="si"]{background:var(--sem4);border-color:var(--sem4)}
-.gq .go .chip[aria-pressed=true][data-g="parte"]{background:var(--sem2);border-color:var(--sem2)}
-.gq .go .chip[aria-pressed=true][data-g="no"]{background:var(--semna);border-color:var(--semna);color:var(--ink)}
 .fread{border-left:3px solid var(--sello);background:var(--paper-2);padding:14px 18px;margin:4px 0 24px;font-size:16.5px;line-height:1.55}
 .fread .prov{display:block;margin-top:8px}
-.gchips{display:grid;gap:6px;margin-top:4px}
-.gchip{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:9px 12px;border-radius:3px;font-size:15px}
-.gchip .gd{flex:0 0 11px;width:11px;height:11px;border-radius:50%;background:var(--semna)}
-.gchip .gd.si{background:var(--sem4)}
-.gchip .gd.parte{background:var(--sem2)}
-.gchip .gn{flex:1}
-.gchip .gr{font:12px/1 "Inter","Helvetica Neue",Arial,sans-serif;color:var(--ink-soft);white-space:nowrap}
 .nextl{margin:6px 0 0;padding-left:20px}
 .nextl li{margin:0 0 9px;font-size:16px;line-height:1.5}
 .fsello{display:flex;gap:26px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-top:3px solid var(--sello);padding:20px 22px;margin:8px 0 8px;border-radius:4px}
@@ -530,7 +512,6 @@ textarea{min-height:130px;resize:vertical;line-height:1.6}
 .rsello{display:flex;gap:20px;align-items:center;border:1px solid var(--line);padding:12px 16px;margin:6px 0 14px}
 .rsello svg{flex:0 0 auto;display:block}
 .scale{background:linear-gradient(90deg,#DCEBEC,var(--sello))!important}
-.tl i.v.on.c3{background:var(--sem3);box-shadow:0 0 12px var(--sem3)}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 /* ===== v0_37 ===== */
@@ -538,7 +519,7 @@ textarea{min-height:130px;resize:vertical;line-height:1.6}
 .stair{margin:4px 0 16px;max-width:520px}
 .srow{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:0 0 3px}
 .sg{display:flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:5px 4px;border-radius:3px;font:600 11.5px/1.15 "Inter","Helvetica Neue",Arial,sans-serif;color:#fff}
-.sg.l1{background:var(--sem1)}.sg.l2{background:var(--sem2);color:var(--ink)}.sg.l3{background:var(--sem3);color:var(--ink)}.sg.l4{background:var(--sem4)}
+.sg.l1{background:var(--lv1);color:var(--ink)}.sg.l2{background:var(--lv2);color:var(--ink)}.sg.l3{background:var(--lv3)}.sg.l4{background:var(--lv4)}
 blockquote.defiso{margin:18px 0 20px;padding:16px 20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--sello);border-radius:4px;font-size:19px;line-height:1.5;font-style:normal}
 blockquote.defiso p{margin:0 0 8px}
 blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sello-d);font-style:normal}
@@ -576,16 +557,141 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
 .nest{max-width:520px;margin:6px 0 18px}
 .nb{border:2px solid;border-radius:10px;padding:8px 10px 10px}
 .nb .nt{display:block;font:600 12.5px/1.2 "Inter","Helvetica Neue",Arial,sans-serif;margin-bottom:7px;color:var(--ink)}
-.nb.l4{border-color:var(--sem4);background:#E7F1EC}
-.nb.l3{border-color:var(--sem3);background:#EDF3E7}
-.nb.l2{border-color:var(--sem2);background:#FBF1D6}
-.nb.l1{border-color:var(--sem1);background:#F6DFD6;padding-bottom:8px}
+.nb.l4{border-color:var(--lv4);background:#E3EEF0}
+.nb.l3{border-color:var(--lv3);background:#E9F2F3}
+.nb.l2{border-color:var(--lv2);background:#EEF5F6}
+.nb.l1{border-color:var(--lv1);background:#F5FAFA;padding-bottom:8px}
 .nb.l1 .nt{margin-bottom:0}
+
+/* ===== v0_39 · profundidad, consentimiento a la entrada, impresión ===== */
+.adot,.mlegend .sw{box-shadow:inset 0 0 0 1px rgba(8,65,75,.35)}
+.mbar.mini{height:10px;max-width:300px}
+.consent{margin:18px 0 6px}
+.consent .chip.big{width:100%;text-align:left}
+@media print{
+  @page{margin:0}
+  #sRep{display:block!important;margin:0;max-width:none;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:20mm 12mm 12mm!important}
+  #printhead{left:12mm!important;right:12mm!important;top:6mm!important}
+  main{padding-top:0!important;padding-bottom:0!important}
+  .rh{break-after:avoid}
+  .rfoot,.rempty{break-inside:avoid}
+  .rtab{break-after:avoid}
+  .rlist+.rempty{break-before:avoid}
+  .seg,.adot,.sw,.dots i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ===== v0_41 · letra más chica y diseño alineado con la web de Mapa Circular =====
+   Fuente de los valores: mapa-circular-A2-territorio-evidencia_v8 (tokens, tipografía, radios, botones).
+   Regla: Source Serif 4 en títulos y cifras, Inter en el resto; botones y etiquetas en píldora; tarjetas
+   con filete de acento superior quedan rectas, como en la web. */
+:root{
+  --ink:#12211F; --ink-soft:#3A4E4B; --paper:#F7F5F0; --paper-2:#EFEBE0; --line:#D8D2C4;
+  --prim:#0A6572; --sello:#0E7C8B; --sello-d:#0A5C67; --brasa:#A94A2C; --oro:#B08D3F;
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+body{font-family:var(--sans);font-size:15px;line-height:1.55}
+h1,h2,h3,.bajada,.stamp .n,.crest-mark,.sum .k,.goal .g,.rtitle,.rkpis b,.proftxt .h,.aname,.idea3 span,.arc .an,#rail .brand .mc{font-family:var(--serif)}
+a{color:var(--prim)}
+.kv{color:var(--ink-soft);font-weight:400;margin-right:2px}
+
+/* tipografía */
+h1{font-size:clamp(30px,4.2vw,44px);line-height:1.06;margin-bottom:16px}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.12;margin-bottom:10px}
+h3{font-size:17px;line-height:1.2}
+.lede{font-size:16px;line-height:1.6;max-width:62ch;margin-bottom:22px}
+.bajada{font-size:clamp(17px,2.6vw,22px);color:var(--prim);margin:-2px 0 16px}
+.small{font-size:13px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--prim);margin-bottom:12px}
+label{font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--ink)}
+select,input[type=text],input[type=email],textarea,.fld{font-size:15px;color:var(--ink)}
+.row .txt,.lrow .ltxt{font-size:14.5px}
+.aname{font-size:15.5px}
+.acount,.ast{font-size:12px}
+.at{font-size:14px}
+.covrow .cn{font-size:14px}
+.pick .t{font-size:14.5px}
+.mrow .q{font-size:14.5px}
+.pull{font-size:16px}
+.goal .g{font-size:20px}
+.stamp .n{font-size:clamp(68px,12vw,112px)}
+.stamp .cap{font-size:17px}
+.sum .k{font-size:28px}
+.crest-mark{font-size:44px}
+.trio .tc p{font-size:13.5px}
+.lvc .ex,.arc .ex{font-size:14px}
+.idea3 div{font-size:14.5px}.idea3 b{font-size:15px}.idea3 span{font-size:20px}
+.fread{font-size:14.5px}
+.nextl li{font-size:14.5px}
+blockquote.defiso{font-size:16.5px}
+.rolekey{font-size:12.5px}
+.why summary,.why p{font-size:13.5px}
+.vcond{font-size:14px}.l4list{font-size:13.5px}.vrow{font-size:13px}.dato{font-size:13px}
+.legend{font-size:12.5px}.tally{font-size:13px}.lform{font-size:14px}
+.tyc{font-size:12px}.tyc h4{font-size:12px}
+.famrow,.famsel{font-size:12.5px}
+.rep{line-height:1.55}
+.rtitle{font-size:19px}.rsub{font-size:12px}.rmeta{font-size:11.5px}
+.rkpis b{font-size:23px}.rkpis span{font-size:10.5px}
+.rh{font-size:14px}.ran{font-size:13px}.rref{font-size:10.5px}
+.rlist li{font-size:12px}.rniv,.rob{font-size:10px}
+.rempty{font-size:12px}.rtab{font-size:12px}.rtab th{font-size:10.5px}
+.rgoal{font-size:13.5px}.rnext{font-size:12px}.rfoot{font-size:10.5px}
+
+/* cabecera como la de la web: blanca, filete suave, marca en serif */
+#rail{background:rgba(255,255,255,.96);border-bottom:1px solid #E6E1D4;box-shadow:0 1px 10px rgba(18,33,31,.06)}
+#rail .brand .mc{font-size:18px;letter-spacing:-.01em;text-transform:none;font-weight:600;color:var(--ink)}
+.pw{font-size:12px;color:var(--ink-soft);border-left:1px solid var(--line);padding-left:14px;min-height:30px}
+.pw img{height:24px}
+#railtxt{font-size:12px}
+
+/* botones y etiquetas en píldora */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;
+  font-size:14px;font-weight:600;letter-spacing:0;background:var(--prim);box-shadow:none}
+.btn:hover{background:var(--prim);filter:brightness(1.08);transform:none}
+.btn:disabled,.btn:disabled:hover{background:var(--line);color:#8A857A;filter:none}
+.btn.ghost,.btn.ghost:hover{background:none;filter:none;padding:0 16px;color:var(--ink-soft)}
+.btn.ghost:hover{color:var(--ink)}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.chip{border-radius:999px;font-size:13.5px;padding:8px 16px}
+.chip.big{font-size:14px;padding:12px 20px}
+.consent .chip.big{border-radius:14px}
+.opt{border-radius:999px;font-size:12px;font-weight:500}
+.vbadge,.sugtag{border-radius:999px}
+.fchip{border-radius:999px}
+.rniv,.rob{border-radius:999px;padding:0 7px}
+
+/* campos como los de la web */
+select,input[type=text],input[type=email],textarea,.fld{border:1px solid #8A857A;border-radius:10px;background:#fff}
+select,input[type=text],input[type=email],.fld{min-height:44px}
+.fld{padding:10px 12px}
+
+/* tarjetas */
+.card,.iso,.sum,.lvcount,.rep,.f2bridge,.gate,.tyc{border-radius:16px}
+.iso,.sum,.lvcount{overflow:hidden}
+.breakbox{border-radius:16px}
+.qrow,.pick,.mrow,.arc>div,.pchip,.satprop,.lvc,.idea3 div{border-radius:12px}
+.card,.iso,.qrow,.pick,.mrow,.lvc,.idea3 div,.arc>div,.pchip,.tc{border-color:var(--line)}
+.trio .tc,.offer .ocard,.fsello,.goal{border-radius:0}
+.pull{border-left-color:var(--brasa)}
+.tc b{letter-spacing:0}
+.trio .tc b{font-size:11.5px;letter-spacing:.06em}
+.flabel,.grouph,.gap .lab,.f2tag,.dato .dl,.isohead .t,.blocknum,.qrow .qt,blockquote.defiso cite{letter-spacing:.06em}
+.mono{font-family:var(--sans);font-feature-settings:'tnum'}
+@media print{ .rep{border-radius:0} }
 </style>
 </head>
 <body>
+<noscript>
+<div style="max-width:720px;margin:0 auto;padding:48px 20px;font-family:Inter,system-ui,sans-serif;color:#12211F;line-height:1.6">
+<h1 style="font-family:Georgia,serif;font-size:32px;line-height:1.1;margin:0 0 14px">Punto de partida circular</h1>
+<p>Esta herramienta ordena bajo ISO 59004 lo que tu organización ya hace en economía circular y entrega un informe con tu nivel, tu profundidad y tu Sello de primer paso.</p>
+<p>Necesita JavaScript para funcionar. Habilítalo en tu navegador y vuelve a cargar la página.</p>
+<p style="font-size:13px;color:#3A4E4B">Una herramienta de Mapa Circular · Social Renovable Latam SpA.</p>
+</div>
+</noscript>
 <div class="breakov" id="breakov" role="dialog" aria-modal="true"><div class="breakbox"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#EEEAE1"/><path d="M20 38c0-8 6-14 13-14 6 0 10 4 11 9" fill="none" stroke="#0E7C8B" stroke-width="3.2" stroke-linecap="round"/><path d="M44 21v12h-12" fill="none" stroke="#0E7C8B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 44h20" stroke="#2E7D5B" stroke-width="3.2" stroke-linecap="round"/></svg><div id="breakIn"></div><div style="margin-top:16px"><button class="btn" onclick="cerrarPausa()">Seguir</button></div></div></div>
-<div class="testbar">Versión de prueba v0.38 · Lo que respondas no se guarda en ningún servidor · Semáforo y nivel con umbrales provisorios.</div>
+
 
 <div id="printhead">
   <img src="data:image/png;base64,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" alt="Social Renovable Latam">
@@ -609,8 +715,9 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
   <div class="eyebrow">Mapa Circular · Punto de partida</div>
   <h1>Punto de partida circular</h1>
   <p class="bajada">Tu comienzo del viaje</p>
-  <p class="lede">Estandariza lo que tu organización ya hace y luego sigue la ruta para una mayor circularidad, sin cambiar tu modelo de negocios. Parte desde tu día a día: no necesitas datos previos ni saber de economía circular.</p>
-  <div class="route" role="img" aria-label="Recorrido: reconocer y estandarizar, cómo organizan y viven la circularidad, ver tu nivel y certificado">
+  <p class="lede">Estandariza bajo ISO 59004 lo que tu organización ya hace en economía circular. Es el primer paso para avanzar hacia la nueva certificación ISO 59001, la norma de sistema de gestión que se está desarrollando.</p>
+  <p class="lede">Para este primer paso, no necesitas contar con datos previos, ni cambiar tu modelo de negocios o saber de economía circular, nosotros te guiamos desde cero.</p>
+  <div class="route" role="img" aria-label="Recorrido en tres pasos. Reconocer y estandarizar, ver tu mapa y tu nivel, y recibir tu Sello de primer paso">
   <svg viewBox="0 0 760 250" aria-hidden="true">
     <defs>
       <marker id="ra" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="8" refY="5.5" orient="auto"><path d="M0,0 L11,5.5 L0,11 z" fill="#fff"/></marker>
@@ -638,18 +745,18 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
   </svg>
   <div class="rlab">
     <div>Reconocer y estandarizar</div>
-    <div>Cómo organizan y viven la circularidad</div>
-    <div>Ver tu nivel y certificado</div>
+    <div>Ver tu mapa y tu nivel</div>
+    <div>Tu Sello de primer paso</div>
   </div>
 </div>
   <div class="trio">
-    <div class="tc"><b>Qué haces</b><p>Recorres prácticas comunes y marcas solo las que ya hacen. Para cada una eliges en qué nivel está: si la hacen, la miden, la gestionan o está en la estrategia de la organización.</p></div>
-    <div class="tc"><b>Qué respondes</b><p>Cinco preguntas sobre cómo se organizan: quién se encarga, cómo lo acuerdan, qué lugar tiene en el rumbo y con quién lo comparten.</p></div>
-    <div class="tc"><b>Qué obtienes</b><p>Tu mapa ordenado bajo ISO 59004, tu nivel y tu Sello de partida circular, en un informe que puedes descargar.</p></div>
+    <div class="tc"><b>Qué haces</b><p>Recorres acciones comunes y marcas solo las que ya hacen. Para cada una eliges en qué nivel está, si la hacen, la miden, la gestionan o está en la estrategia de la organización.</p></div>
+    <div class="tc"><b>Qué obtienes</b><p>Tu mapa ordenado bajo ISO 59004, tu nivel, tu profundidad y tu Sello de primer paso, en un informe que puedes descargar.</p></div>
   </div>
   <div class="nav">
-    <button class="btn" onclick="go(1)">Empezar el camino a la certificación</button>
+    <button class="btn" onclick="go(1)">Comienza tu primer paso</button>
   </div>
+  <p class="small" style="margin:14px 0 0;opacity:.85">Se basa en ISO 59004 (marco y áreas de acción) e ISO 59020 (medición). Orienta hacia la ISO 59001, sistema de gestión (en desarrollo).</p>
   <div class="pwline">
     <img src="data:image/png;base64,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" alt="Social Renovable Latam">
     <span>Una herramienta de Mapa Circular</span>
@@ -661,7 +768,7 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
 
 <!-- 1 · ENTRADA -->
 <section class="scene" id="s1">
-  <div class="eyebrow">Antes de partir</div>
+  <div class="eyebrow">Antes de comenzar</div>
   <h2>Unos pocos datos</h2>
   <p class="lede">Sirven para ajustar lo que te vamos a mostrar.</p>
   <div class="field">
@@ -756,8 +863,10 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
       <option>Otro país de la región</option>
     </select>
   </div>
-  <p class="small" style="margin-top:6px">
-  <a href="#" onclick="verTyC();return false;" style="color:var(--sello-d)">Términos y condiciones</a></p>
+  <div class="consent" id="consent">
+    <button class="chip big" id="btyc" aria-pressed="false" onclick="aceptaTyC()">Acepto los términos y condiciones</button>
+    <p class="small" style="margin:8px 0 0"><a href="#" onclick="verTyC();return false;" style="color:var(--sello-d)">Lee los términos y condiciones</a>.</p>
+  </div>
   <div class="nav">
     <button class="btn ghost" onclick="go(0)">Atrás</button>
     <div class="spacer"></div>
@@ -771,15 +880,15 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
   <h2>Así la define la norma internacional.</h2>
   <blockquote class="defiso">
     <p>«Sistema económico que usa un enfoque sistémico para mantener el flujo circular de recursos, mediante la recuperación, retención o adición de valor, mientras contribuye al desarrollo sustentable.»</p>
-    <cite>Definición de la ISO 59004</cite>
+    <cite>Definición de ISO 59004:2024</cite>
   </blockquote>
   <p class="lede" style="margin-bottom:6px">En simple, son tres movimientos.</p>
   <div class="idea3">
-    <div><span>1</span><b>Agregar valor</b><br>Pensar bien desde el diseño y la compra, para que lo que sale rinda más.</div>
+    <div><span>1</span><b>Agregar valor</b><br>Pensar bien desde el diseño y la compra, para que el producto o servicio rinda más.</div>
     <div><span>2</span><b>Retener valor</b><br>Que lo que usas dure más y se use más veces.</div>
     <div><span>3</span><b>Recuperar valor</b><br>Que lo que sobra o ya cumplió su uso vuelva a servir.</div>
   </div>
-  <p>Eso es lo que vas a encontrar en las próximas pantallas. Marca lo que tu organización ya hace, aunque no lo haya llamado así. Una práctica que nació por costo, por orden o por sentido común cuenta igual.</p>
+  <p>Eso es lo que vas a encontrar en los próximos bloques. Marca lo que tu organización ya hace, aunque no lo haya llamado así. Una práctica que nació por costo, orden o sentido común vale igual.</p>
   <div class="nav">
     <button class="btn ghost" onclick="go(1)">Atrás</button>
     <div class="spacer"></div>
@@ -789,7 +898,7 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
 
 <!-- H2 · CÓMO SE MARCA -->
 <section class="scene" id="sh2">
-  <div class="eyebrow">Cómo se marca</div>
+  <div class="eyebrow">Cómo se elige el nivel</div>
   <h2>Una misma acción puede realizarse en cuatro niveles distintos.</h2>
   <p class="lede">Tomemos «reciclar el papel o el cartón» como ejemplo. Cada nivel incluye al anterior.</p>
   <div class="lvcards">
@@ -798,11 +907,11 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
     <div class="lvc"><span class="adot lv3"></span><div><b>La gestionan</b><span class="ex">Además, una persona está a cargo y hay una rutina acordada.</span></div></div>
     <div class="lvc"><span class="adot lv4"></span><div><b>En la estrategia</b><span class="ex">Además, la dirección la tiene en su rumbo, define qué quiere lograr con ella y la revisa cada cierto tiempo.</span></div></div>
   </div>
-  <p>Los cuatro niveles cuentan. En cada práctica marca el que más se parezca a lo que pasa hoy.</p>
+  <p>Los cuatro niveles cuentan. En cada acción marca el que más se parezca a lo que pasa hoy.</p>
   <div class="nav">
     <button class="btn ghost" onclick="go('h1')">Atrás</button>
     <div class="spacer"></div>
-    <button class="btn" onclick="go(2)">Ver las prácticas</button>
+    <button class="btn" onclick="go(2)">Ver las acciones</button>
   </div>
 </section>
 
@@ -815,7 +924,7 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
   <p class="lede" id="bd"></p>
   <div class="legend col sans">
     <b>Marca solo las acciones que realizan en tu organización.</b>
-    <span>Si no lo hacen, no es necesario marcar nada.</span>
+    <span>Si tu organización no realiza una acción, déjala sin marcar.</span>
   </div>
   <details class="why" id="nivhelp" style="margin:0 0 22px" open>
     <summary>¿Qué significa cada nivel?</summary>
@@ -829,11 +938,11 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
         </div>
       </div>
     </div>
-    <p><span class="adot lv1" style="display:inline-block;margin-right:6px"></span><b>La hacen</b>: ocurre en el día a día. Alguien la hace, aunque no esté escrita ni se cuente.<br>
-    <span class="adot lv2" style="display:inline-block;margin-right:6px"></span><b>La miden</b>: además, hay una cifra o un registro que muestra cuánto se hace. Una planilla sirve.<br>
-    <span class="adot lv3" style="display:inline-block;margin-right:6px"></span><b>La gestionan</b>: además, hay alguien a cargo y una forma acordada de hacerla: un procedimiento, una rutina o un encargo.<br>
-    <span class="adot lv4" style="display:inline-block;margin-right:6px"></span><b>En la estrategia</b>: además, forma parte de la estrategia. La dirección la tiene en su rumbo, define qué quiere lograr con ella y la revisa con regularidad.<br><br>
-    No importa si están en el nivel más bajo: reconocer que la hacen ya es el punto de partida.</p>
+    <p><span class="adot lv1" style="display:inline-block;margin-right:6px"></span><b>La hacen</b>. Ocurre en el día a día. Alguien la hace, aunque no esté escrita ni se cuente.<br>
+    <span class="adot lv2" style="display:inline-block;margin-right:6px"></span><b>La miden</b>. Además, hay una cifra o un registro que muestra cuánto se hace. Una planilla sirve.<br>
+    <span class="adot lv3" style="display:inline-block;margin-right:6px"></span><b>La gestionan</b>. Además, hay alguien a cargo y una forma acordada de hacerla, como un procedimiento, una rutina o un encargo.<br>
+    <span class="adot lv4" style="display:inline-block;margin-right:6px"></span><b>En la estrategia</b>. Además, forma parte de la estrategia. La dirección la tiene en su rumbo, define qué quiere lograr con ella y la revisa con regularidad.<br><br>
+    No importa si están en el nivel más bajo. Reconocer que la hacen ya es el punto de partida.</p>
   </details>
   <details class="why" style="margin:0 0 22px">
     <summary>¿No sabes qué marcar aquí?</summary>
@@ -855,13 +964,13 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
     <span class="blocknum mono">Reconocer · lo que faltó</span>
   </div>
   <h2>¿Hacen algo más que no estaba en la lista?</h2>
-  <p class="lede">La lista que acabas de revisar no cubre cada caso. Si hay algo que hacen y no encontraste, escríbelo aquí.</p>
+  <p class="lede">La lista que acabas de revisar no cubre todas las acciones hacia la circularidad que puede realizar una organización. Si hay algo que hacen y no encontraste, escríbelo aquí.</p>
   <div class="legend sans">
-    Escribe una acción por línea, en tus palabras. Es opcional. Si no se te ocurre nada, sigue.
+    Escribe una acción por línea, en tus palabras. Es opcional. Si no se te ocurre nada, solo avanza sin agregar nada.
   </div>
   <details class="why" style="margin:0 0 22px">
     <summary>¿Qué escribo aquí?</summary>
-    <p>Algo concreto que la organización hace, no algo que le gustaría hacer. Parte con un verbo:
+    <p>Algo concreto que la organización hace, no algo que le gustaría hacer. Parte con un verbo, por ejemplo
     «recuperamos envases», «reutilizamos pallets», «acordamos con un proveedor la devolución de cajas». Mientras más específico, mejor.</p>
   </details>
   <div class="list" id="llist"></div>
@@ -870,23 +979,7 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
   <div class="nav">
     <button class="btn ghost" onclick="backToBlocks()">Atrás</button>
     <div class="spacer"></div>
-    <button class="btn" onclick="go('G')">Siguiente</button>
-  </div>
-</section>
-
-<!-- G · CÓMO SE ORGANIZAN -->
-<section class="scene" id="sG">
-  <div class="blockhead">
-    <span class="blocknum mono">Cómo se organizan</span>
-  </div>
-  <h2>Ahora, cómo se organizan</h2>
-  <p class="lede">Una práctica que alguien lleva a cargo y revisa avanza distinto a una que depende de la buena voluntad. Son cinco preguntas rápidas. Responde lo que sepas.</p>
-  <div id="glist"></div>
-  <div class="tally sans" id="gtally"></div>
-  <div class="nav">
-    <button class="btn ghost" onclick="renderLibre();go('3l')">Atrás</button>
-    <div class="spacer"></div>
-    <button class="btn" onclick="go('h4')">Seguir</button>
+    <button class="btn" onclick="go('h4')">Siguiente</button>
   </div>
 </section>
 
@@ -894,17 +987,17 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
 <section class="scene" id="sh4">
   <div class="eyebrow">El mapa de la norma</div>
   <h2>Lo que marcaste ya tiene lugar en el mapa.</h2>
-  <p class="lede">La ISO 59004, la norma internacional de economía circular, ordena las acciones en cinco áreas. Cada práctica que marcaste cae en una de ellas.</p>
+  <p class="lede">La ISO 59004, la norma internacional de economía circular, ordena las acciones en cinco áreas. Cada acción que marcaste corresponde a una de ellas.</p>
   <div class="arc">
-    <div><span class="an">1</span><div><b>Crear valor</b><span class="ex">Pensar antes de producir. Diseñar y comprar para que lo que sale rinda más y se pierda menos. Incluye optimizar procesos y aprovechar los sobrantes de una empresa como insumo de otra.</span></div></div>
-    <div><span class="an">2</span><div><b>Retener valor</b><span class="ex">Hacer que lo que ya existe dure y se use más: reutilizar, mantener, reparar, compartir, renovar y remanufacturar.</span></div></div>
-    <div><span class="an">3</span><div><b>Recuperar valor</b><span class="ex">Lo que ya cumplió su uso vuelve al ciclo: recuperar productos, reciclar, manejar bien los residuos y rescatar materiales.</span></div></div>
-    <div><span class="an">4</span><div><b>Regenerar ecosistemas</b><span class="ex">Devolverle algo al entorno: recuperar suelo y agua, proteger la biodiversidad y cuidar el clima.</span></div></div>
-    <div><span class="an">5</span><div><b>Apoyar la transición</b><span class="ex">Mover el cambio más allá de la propia organización: educar, innovar, trabajar en red, usar datos y acompañar a clientes y proveedores.</span></div></div>
+    <div><span class="an">1</span><div><b>Crear valor</b><span class="ex">Pensar antes de producir. Diseñar y comprar para que el producto o servicio rinda más y se pierda menos. Incluye optimizar procesos y aprovechar los sobrantes de una empresa como insumo de otra.</span></div></div>
+    <div><span class="an">2</span><div><b>Retener valor</b><span class="ex">Hacer que lo que ya existe dure y se use más. Incluye reutilizar, mantener, reparar, compartir, renovar y remanufacturar.</span></div></div>
+    <div><span class="an">3</span><div><b>Recuperar valor</b><span class="ex">Lo que ya cumplió su uso vuelve al ciclo. Incluye recuperar productos, reciclar, manejar bien los residuos y rescatar materiales.</span></div></div>
+    <div><span class="an">4</span><div><b>Regenerar ecosistemas</b><span class="ex">Devolverle algo al entorno. Incluye recuperar suelo y agua, proteger la biodiversidad y cuidar el clima.</span></div></div>
+    <div><span class="an">5</span><div><b>Apoyar la transición</b><span class="ex">Mover el cambio más allá de la propia organización. Incluye educar, innovar, trabajar en red, usar datos y acompañar a clientes y proveedores.</span></div></div>
   </div>
-  <p>Ahora mira dónde cayó cada una de tus acciones.</p>
+  <p>Ahora mira en qué área quedó cada una de las acciones que marcaste.</p>
   <div class="nav">
-    <button class="btn ghost" onclick="go('G')">Atrás</button>
+    <button class="btn ghost" onclick="renderLibre();go('3l')">Atrás</button>
     <div class="spacer"></div>
     <button class="btn" onclick="reveal()">Ver mi mapa</button>
   </div>
@@ -913,38 +1006,34 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
 <!-- 4 · REVELACIÓN -->
 <section class="scene" id="s4">
   <div class="stamp">
-    <div class="eyebrow">Esto es lo que ya haces</div>
+    <div class="eyebrow">Esto es lo que ya hacen</div>
     <div class="n mono" id="rn">0</div>
     <div class="cap" id="rc">acciones de economía circular</div>
   </div>
   <p class="lede" id="rlede"></p>
   <div class="iso">
-    <div class="isohead"><div class="t">Tu mapa, según ISO 59004 · 59010</div></div>
+    <div class="isohead"><div class="t">Tu mapa, según la ISO 59004</div></div>
     <div id="rmap"></div>
   </div>
   <div class="pull" id="rpull"></div>
   <details class="why" id="rdisamb" style="margin-top:20px">
     <summary>¿Por qué hay cosas que marqué y no aparecen en el mapa?</summary>
-    <p>Dos grupos se leen aparte. Tener un medidor de energía o hacer un análisis de ciclo de vida
-    no es en sí una acción circular: es la capacidad de ponerle número a las que sí lo son, y es lo
-    que después permite demostrar avance.</p>
-    <p>Lo que les exigen por ley y lo que certifican también va aparte, por otra razón: cumplir es
-    el piso desde el que se mide, no circularidad en sí. Eso sí, las acciones concretas que
-    hacen para cumplir (separar, recuperar, entregar a un gestor) sí están en el mapa, en su área.
-    Lo que queda fuera es el acto de cumplir o de certificar, no lo que hacen.</p>
+    <p>Dos grupos se leen aparte. Tener un medidor de energía o hacer un análisis de ciclo de vida es la capacidad de medir impactos, es decir, ponerle número a los efectos de las acciones y las operaciones de tu organización.</p>
+    <p>Lo que les exigen por ley y lo que certifican también se lee aparte. Cumplir la ley es el piso desde el cual se mide la circularidad. Las acciones concretas que realizan para cumplir (separar, recuperar, entregar a un gestor) sí aparecen en el mapa, dentro de su área. Aparte queda solo el hecho de cumplir o certificar.</p>
   </details>
   <div class="nav">
     <div class="spacer"></div>
-    <button class="btn" onclick="go(5)">Seguir</button>
+    <button class="btn" onclick="irAlcance()">Seguir</button>
   </div>
 </section>
 
 <!-- 5 · ALCANCE -->
 <section class="scene" id="s5">
-  <div class="eyebrow">Medir tu nivel · lo que no marcaste</div>
+  <div class="eyebrow">Medir tu nivel · una última mirada</div>
   <h2>Hay áreas donde no marcaste nada</h2>
-  <p class="lede">No damos por hecho que sea una falta. Puede que simplemente no te aplique.
-  Dinos tú. En cada área puedes ver qué acciones incluye.</p>
+  <p class="lede">Puede que ahí no haya nada que hoy hagan, y está bien. A veces un bloque
+  también pasa de largo. Mira estas acciones una vez más y, si hay algo que ya hacen,
+  márcalo aquí mismo. Si no, sigue adelante.</p>
   <div id="scope"></div>
   <div class="nav">
     <button class="btn ghost" onclick="go(4)">Atrás</button>
@@ -955,13 +1044,13 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
 
 <!-- 6 · BRECHA -->
 <section class="scene" id="s6">
-  <div class="eyebrow">Medir tu nivel · tu terreno ganado</div>
-  <h2>Lo que ya haces, y todavía no puedes mostrar.</h2>
-  <p class="lede">No es una lista de lo que te falta. Es lo que ya tienes y todavía no se puede mostrar
+  <div class="eyebrow">Medir tu nivel · tu primera oportunidad</div>
+  <h2>Lo que ya hacen y todavía no pueden mostrar.</h2>
+  <p class="lede">Es lo que ya tienen y todavía no se puede mostrar
   con un número. Medirlo es lo que lo vuelve visible.</p>
   <div id="gaps"></div>
   <div class="nav">
-    <button class="btn ghost" onclick="go(5)">Atrás</button>
+    <button class="btn ghost" onclick="volverDeBrecha()">Atrás</button>
     <div class="spacer"></div>
     <button class="btn" onclick="go('h3')">Ver mi resultado</button>
   </div>
@@ -973,7 +1062,7 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
   <h2>Tu resultado se lee en dos tiempos.</h2>
   <div class="lvcards">
     <div class="lvc"><span class="adot" style="background:var(--sello)"></span><div><b>El nivel mira cuánto camino hay recorrido</b><span class="ex">En cuántas áreas hay acciones y cuántas acciones reconoces. Hacer muchas cosas suma camino, aunque todavía no se midan.</span></div></div>
-    <div class="lvc"><span class="adot" style="background:var(--sem2)"></span><div><b>El semáforo mira qué tan arraigado está</b><span class="ex">En qué nivel se concentra lo que haces: si solo ocurre, si se mide, si se gestiona o si está en la estrategia.</span></div></div>
+    <div class="lvc"><span class="adot" style="background:var(--lv3)"></span><div><b>La profundidad mira qué tan arraigado está</b><span class="ex">En qué nivel se concentra lo que hacen, según si solo ocurre, si se mide, si se gestiona o si está en la estrategia.</span></div></div>
   </div>
   <p>Cada uno cuenta una parte. Juntos dicen dónde estás parado.</p>
   <div class="nav">
@@ -996,8 +1085,8 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
   </div>
 
   <div class="fblock">
-    <div class="flabel sans">Tu semáforo · cuánto se incorpora a la gestión</div>
-    <div id="fSem"></div>
+    <div class="flabel sans">Tu profundidad · en qué nivel está lo que hacen</div>
+    <div id="fProf"></div>
   </div>
 
   <div class="fblock">
@@ -1014,49 +1103,44 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
   </div>
 
   <div class="fblock">
-    <div class="flabel sans">Cómo se organizan</div>
-    <div class="gchips" id="fGest"></div>
-  </div>
-
-  <div class="fblock">
-    <div class="flabel sans">Dónde aplicas la norma <span id="fCov" class="mono"></span></div>
+    <div class="flabel sans">Las cinco áreas de la norma <span id="fCov" class="mono"></span></div>
     <div class="cov" id="fCovMap"></div>
-    <p class="small" style="margin-top:8px;opacity:.85">Toca un área para ver cuáles son tus acciones.</p>
+    <p class="small" style="margin-top:8px;opacity:.85">Toca un área para ver cuáles son sus acciones.</p>
   </div>
 
   <div class="fblock" id="fCumpBlock" style="display:none">
     <div class="flabel sans">Además, lo que les exigen y lo que certifican</div>
     <div class="cov" id="fCump"></div>
-    <p class="small" style="margin-top:10px">Esto se lee aparte de la circularidad: cumplir la ley es el piso desde el que se mide, y certificar es una señal hacia el mercado. Lo que hacen para cumplir sí está contado arriba, en el área que le corresponde.</p>
+    <p class="small" style="margin-top:10px">Esto se lee aparte de la circularidad. Cumplir la ley es el piso desde el que se mide, y certificar es una señal hacia el mercado. Lo que hacen para cumplir sí está contado arriba, en el área que le corresponde.</p>
   </div>
 
   <div class="fblock">
     <div class="flabel sans">Lo que viene</div>
     <ul class="nextl" id="fNext"></ul>
-    <p class="small" style="opacity:.85">Son pasos posibles que el método propone a partir de lo que marcaste. Tú decides cuáles tomar.</p>
+    <p class="small" style="opacity:.85">Son pasos posibles a partir de lo que marcaste. Tú decides cuáles tomar.</p>
+    <p class="small" style="opacity:.85">El camino completo, con las herramientas que vienen, está en <a class="weburl" target="_blank" rel="noopener"></a>.</p>
   </div>
 
   <div class="pull" style="border-color:var(--sello)">
-    La circularidad no es un sí o un no. Es gradual y se construye, por eso hablamos de nivel.
-    <b>Lo que ya haces es tuyo, y ahora está ordenado bajo una norma internacional.</b>
-    Ese es tu punto de partida.
+    La circularidad es gradual y se construye, por eso hablamos de nivel.
+    <b>Lo que ya hacen está ordenado bajo una norma internacional.</b>
+    Este es tu primer paso hacia la certificación ISO 59001, la norma de sistema de gestión que se está desarrollando.
   </div>
 
   <div class="fsello">
     <div id="fSello"></div>
     <div class="ft">
-      <h3>Tu Sello de partida circular</h3>
-      <p class="small" style="margin:0 0 6px">Resume tu nivel y tu semáforo. Va en tu informe, con la fecha y tu número de registro.</p>
-      <p class="small" style="margin:0;opacity:.85">Se basa en lo que tú declaraste.</p>
+      <h3>Tu Sello de primer paso</h3>
+      <p class="small" style="margin:0 0 6px">Marca que ordenaste lo que hacen en economía circular. Va en tu informe, con la fecha y tu número de registro.</p>
+      <p class="small" style="margin:0;opacity:.85">Se basa en lo que tú declaraste; ningún tercero lo ha revisado.</p>
     </div>
   </div>
 
-  <p class="small" style="margin-top:12px;opacity:.85">El conteo y los niveles son lo que tú marcaste. El orden por áreas lo pone la norma.</p>
 
   <div class="nav">
     <button class="btn ghost" onclick="go('h3')">Atrás</button>
     <div class="spacer"></div>
-    <button class="btn" onclick="buildReport()">Ver mi informe y mi sello</button>
+    <button class="btn" onclick="buildReport()">Ver mi informe y mi Sello</button>
   </div>
 </section>
 
@@ -1065,23 +1149,7 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
   <div class="noprint">
     <div class="eyebrow">Tu informe</div>
     <h2>Llévate esto contigo</h2>
-    <p class="lede">Este es tu Sello de partida y el registro de lo que marcaste. Imprímelo o guárdalo como PDF. Sirve para mostrar tu punto de partida dentro de la organización.</p>
-    <div class="gate" id="gate">
-      <div class="flabel sans" style="margin-bottom:10px">Para descargar tu informe</div>
-      <div id="tycWrap"></div>
-      <button class="chip big" id="btyc" aria-pressed="false" onclick="aceptaTyC()">Acepto los términos y condiciones</button>
-      <div class="gatewarn" id="gatewarn"></div>
-    </div>
-    <div class="gate optin" id="optin">
-      <div class="flabel sans" style="margin-bottom:4px">Si quieres, te avisamos <span class="opt-tag">opcional</span></div>
-      <p class="small" style="margin:0 0 12px">Puedes descargar tu informe sin dejar el correo.</p>
-      <div class="field" style="margin-bottom:0">
-        <label for="mail">Tu correo</label>
-        <input class="fld" type="email" id="mail" placeholder="nombre@organizacion.cl"
-          autocomplete="email" oninput="chkGate()">
-        <div class="gatewarn" id="mailwarn"></div>
-      </div>
-    </div>
+    <p class="lede">Este es tu Sello de primer paso y el registro de lo que marcaste. Imprímelo o guárdalo como PDF. Sirve para mostrar tu punto de partida dentro de la organización o a tus partes interesadas.</p>
     <div class="nav" style="margin-bottom:24px">
       <button class="btn ghost" onclick="go('6f')">Atrás</button>
       <div class="spacer"></div>
@@ -1108,32 +1176,84 @@ blockquote.defiso cite{display:block;font:600 11.5px/1.3 "Inter","Helvetica Neue
 </section>
 
 </main>
+<script>window.MVCA_ENDPOINT='https://mvca-sr.vercel.app/api/sesion';</script>
 <script>
 /* ============================================================
    MVCA · Herramienta T1 — prototipo de viaje
-   Los bloques NO revelan su etiqueta ISO hasta el paso 4.
+   Los bloques no revelan su etiqueta ISO hasta el paso 4.
    ============================================================ */
 
 /* Versión del instrumento. Se imprime en el informe: dos informes levantados con catálogos
    distintos no son comparables, y sin este dato no hay forma de saberlo después. */
-const VERSION = 'v0.38';
-/* Auditoría de catálogo 2026-07-29 (C-17): el conteo se verificó contra el arreglo BLOCKS,
-   no contra las actas. Total de alternativas que el instrumento muestra a TODO usuario: 85.
-   Reparto: 69 circulares (5 áreas ISO) + 5 de medición + 11 de exigencias/certificación.
-   No hay filtro por rubro, tipo ni tamaño: los 8 bloques se muestran completos siempre.
-   Actas previas registraban 84 por contar 10 en B7; el dato correcto es 11. */
-const CATALOGO_N = 90;
-const CATALOGO_CIRC = 74;
-/* Fecha de última revisión de las referencias normativas. La normativa cambia sola:
-   el instrumento se redacta en genérico para no caducar, y esta marca declara hasta
-   cuándo se revisó. Se imprime en el informe. */
-const NORMATIVA_REV = 'julio de 2026';
+const VERSION = 'v0.50';
+/* v0.50 · 18-11-2026 · correcciones de la auditoría final de v0.49 (pedido de CZ del 18-11:
+   «implementa las correcciones»). Motor y catálogo sin cambios: la regresión debe dar los
+   mismos puntajes que v0.49.
+   · F1: estado presionado visible para «Sí, la verifica un externo».
+   · F2: sale «así que te aplican», resto de la declaración de aplicabilidad.
+   · F3: el mensaje bajo cada bloque ya no promete volver a ver lo que quedó en blanco; esa
+     línea aparece solo en bloques circulares sin marcas, que son los que reaparecen.
+     Opción de texto elegida por Claude; la alternativa (cambiar el funcionamiento) queda abierta.
+   · F4: la revelación se repinta al volver desde Alcance o Brecha (reveal → renderReveal en go).
+   · F9: constante MED_A en vez de texto fijo.
+   · Persona verbal: lo que hace la organización, en tercera plural; quien responde, en tú.
+     Destino recomendado por Claude en la auditoría; CZ pidió armonizar el 16-11.
+   · Rótulo único «lo que les exigen y lo que certifican». «empresa» → «organización» fuera de
+     los textos aprobados.
+   No se tocaron, por estar aprobados o abiertos a decisión de CZ: textos por tramo (TRAMOTXT,
+   incluye «para tu negocio»), texto del sello, doble conteo del sello B5-4/B7-6, bono con cero
+   acciones, pares parecidos del catálogo, F5-F8. */
+/* v0.49 · 16-11-2026 · la pantalla de Alcance cambia de pregunta (pedido de CZ del 15-11): no se
+   obliga a responder y desaparece la opción «no nos aplica». Para cada bloque sin marcas se
+   muestran sus acciones una vez más, con los cuatro niveles, por si el bloque pasó de largo.
+   Consecuencias: la amplitud del semáforo se mide siempre sobre las cinco áreas (antes podía
+   descontar áreas declaradas fuera); los textos «áreas que te aplican» pasan a «áreas de la
+   norma»; salen del flujo la brecha declarada y «lo que les interesa sumar». El motor no se
+   tocó: el denominador se mueve solo porque ya nadie declara «no aplica». Regresión de los 23
+   casos re-ejecutada; deltas reportados en el chat del 16-11. */
+/* v0.48 · 15-11-2026 · cierres de CZ sobre la revisión de supuestos: el bono se nombra
+   «verificación externa declarada» en pantalla, informe y sello (B1); mapacircular.cl queda
+   confirmado como dominio definitivo (A3); el registro se verifica en www.socialrenovable.cl,
+   en palabras de CZ (B5; antes decía socialrenovable.cl/verifica). Rechazar/Repensar quedaron
+   verificados contra ISO 59004:2024 (B2): la pausa no cambia. Textos por tramo aprobados sin
+   cambios (B3). */
+/* v0.47 · 15-11-2026 · revisión con la skill de supuestos (pedida por CZ el 15-11): los textos
+   del puente dejan de afirmar que las demás herramientas existen (en la web figuran como
+   «Próximamente»); ahora apuntan al camino completo y nombran «las herramientas que vienen».
+   Solo redacción de los textos agregados en v0.46. Sin otros cambios. */
+/* v0.46 · 15-11-2026 · puente con la web de Mapa Circular (mejoras finales pedidas por CZ el 15-11):
+   enlace a la web en «Lo que viene» (pantalla e informe) y en el pie del informe; cierre de la
+   encuesta con salida al camino y a las herramientas a medida; <noscript>; payload 4 (pendiente
+   anotado desde v0.44). El orden del camino de herramientas no está cerrado: los textos dicen
+   «primer paso» sin numerar las siguientes. Sin cambios en el semáforo, el catálogo, el flujo
+   ni los textos por tramo aprobados. */
+/* v0.45 · 15-11-2026 · recalibración y cierre del semáforo D (decisiones de CZ del 15-11):
+   peso de «la miden» 0,50 → 0,40; bono por verificación externa (+2 por señal, máximo +10);
+   texto por tramo y línea común bajo el nivel. Sin otros cambios. */
+/* v0.44 · 14-11-2026 · semáforo D: el nivel pasa a cantidad × madurez y el inventario del
+   catálogo sale del puntaje (fórmula elegida por CZ el 14-11-2026). Sin otros cambios de diseño,
+   de textos al usuario ni de flujo. */
+/* v0.43 · 14-11-2026 · correcciones técnicas de la auditoría de v0.42, sin cambios de diseño,
+   de textos al usuario ni del semáforo: año de ISO 59020 en el informe, comentario de normas,
+   función sin uso (actObj), nombre del archivo exportado con tildes y ñ, foco tras marcar,
+   foco y Escape en la pausa, contraste de .gap .lab y botones de 44 px en pantallas táctiles y angostas. */
+/* Total de alternativas que el instrumento muestra a todo usuario: 94. Reparto: 78 circulares
+   (cinco áreas de ISO 59004) + 5 de medición + 11 de exigencias y certificaciones. No hay filtro
+   por rubro, tipo ni tamaño. v0.39 sumó 4 acciones en B5 (innovación, investigación, comunidad,
+   financiamiento). El conteo se verifica contra el arreglo BLOCKS. */
+const CATALOGO_N = 94;
+const CATALOGO_CIRC = 78;
+/* Normas consultadas. La normativa cambia: el informe declara cuáles textos se consultaron y
+   cuándo. ISO 59004 e ISO 59020: publicadas en 2024 (el comentario de v0.42 decía «texto FDIS»; sin
+   confirmar qué versión se consultó). ISO 59001: borrador de trabajo del comité (en desarrollo). */
+const NORMATIVA_REV = 'noviembre de 2026';
+const NORMAS_TXT = 'Normas ISO 59004:2024, ISO 59010:2024 e ISO 59020:2024 orientan hacia ISO 59001, sistema de gestión en desarrollo.';
 
 /* Dos anclas propias del método, fuera de las cinco áreas de acción de ISO 59004.
    Ninguna cuenta como circularidad:
    - Medición: es la capacidad de ponerle número, no la acción medida.
    - Exigencias y certificaciones: cumplir la ley es el piso desde el que se mide
-     la circularidad, no circularidad en sí (VS-01). Certificar es señal, no acción
+     la circularidad (VS-01). Certificar es señal, no acción
      sobre el ciclo de recursos. */
 const MED_A  = 'MVCA · Medición';
 const CUMP_A = 'MVCA · Exigencias';
@@ -1142,9 +1262,9 @@ const BLOCKS = [
   {
     id:'B1',
     title:'Cómo diseñan lo que hacen',
-    desc:'Las decisiones que toman antes de producir. Si no diseñan un producto, piensen en cómo arman su servicio.',
-    help:'Piensa en la última vez que decidieron cómo sería algo que ustedes hacen: qué material, qué tamaño, cuánto tenía que durar, si se podía arreglar. Esa conversación fue diseño, aunque no la hayan llamado así. Si trabajan solo con servicios, la pregunta es la misma: cómo armaron la forma en que atienden.',
-    iso:'ISO 59004 §6.2', isoName:'Crear valor',
+    desc:'Las decisiones que toman antes de producir. Si no diseñan un producto, piensa en cómo organizan su servicio.',
+    help:'Piensa en la última vez que decidieron cómo sería algo que hacen. Por ejemplo, qué material, qué tamaño, cuánto tenía que durar, si se podía arreglar. Esa conversación fue diseño, aunque no la hayan llamado así. Si trabajan solo con servicios, la pregunta es la misma, es decir, cómo organizaron la forma en que atienden.',
+    iso:'ISO 59004 · crear valor', isoName:'Crear valor',
     actions:[
       'Eliminar materiales, envases o piezas que no son necesarios',
       'Diseñar productos o servicios para que se puedan reparar y mantener fácilmente',
@@ -1160,9 +1280,9 @@ const BLOCKS = [
   {
     id:'B1b',
     title:'Lo que compran y cómo lo producen',
-    desc:'Lo que entra: insumos y materiales, de dónde vienen. Y cómo lo transforman.',
-    help:'Mira una factura de compra reciente y el proceso donde se usa eso que compraron. Cualquier cambio que hayan hecho para usar menos material, comprar mejor o exigirle algo a un proveedor cuenta aquí, aunque la razón haya sido el costo y no el medio ambiente.',
-    iso:'ISO 59004 §6.2', isoName:'Crear valor',
+    desc:'Los insumos y materiales que usan y de dónde vienen. Y cómo los transforman.',
+    help:'Mira una factura de compra reciente y el proceso donde se usa eso que compraron. Cualquier cambio que hayan hecho para usar menos material, comprar mejor o pedirle mejoras a un proveedor cuenta aquí, aunque la razón haya sido el costo y no el medio ambiente.',
+    iso:'ISO 59004 · crear valor', isoName:'Crear valor',
     actions:[
       'Entregar el servicio de forma digital, sin producto físico de por medio',
       'Reemplazar materiales nuevos por materiales recuperados o usados',
@@ -1171,7 +1291,7 @@ const BLOCKS = [
       'Pedir que los insumos tengan contenido reciclado',
       'Revisar que los materiales recuperados sean seguros y de buena calidad',
       'Incluir criterios ambientales o circulares en las compras',
-      'Exigir requisitos circulares a los proveedores y revisar si los cumplen',
+      'Pedir requisitos circulares a los proveedores y revisar si los cumplen',
       'Comprar con la meta de no generar residuos',
       'Rediseñar los procesos para usar menos recursos y generar menos residuos',
       'Intercambiar residuos, subproductos, energía o agua con otras organizaciones',
@@ -1186,9 +1306,9 @@ const BLOCKS = [
   {
     id:'B2',
     title:'Lo que hacen para que las cosas duren',
-    desc:'Lo que alarga la vida de lo que ya tienen: equipos, productos, activos.',
+    desc:'Lo que alarga la vida de lo que ya tienen, como equipos, productos y activos.',
     help:'Recorre tu taller, oficina o bodega y busca algo que siga funcionando gracias a que alguien lo cuidó, lo arregló o le dio otro uso. Eso ya es retener valor. Cuenta tanto lo que hacen con sus propios equipos como lo que le ofrecen al cliente después de la venta.',
-    iso:'ISO 59004 §6.3', isoName:'Retener valor',
+    iso:'ISO 59004 · retener valor', isoName:'Retener valor',
     actions:[
       'Reutilizar productos, piezas o envases para lo mismo que servían',
       'Darle otro uso a productos o activos que ya no sirven para lo original',
@@ -1212,8 +1332,8 @@ const BLOCKS = [
     id:'B3',
     title:'Lo que hacen con lo que sobra',
     desc:'Lo que pasa con los residuos, el agua y los materiales que salen del proceso.',
-    help:'Párate un momento donde se juntan los residuos: el contenedor, el patio o el desagüe. Lo que se separa, se guarda, se entrega a alguien o se vuelve a usar, en vez de ir a disposición final, cuenta aquí. Si contrataron a alguien para retirar algo, esa decisión también cuenta.',
-    iso:'ISO 59004 §6.4', isoName:'Recuperar valor',
+    help:'Párate un momento donde se juntan los residuos, como el contenedor, el patio o el desagüe. Lo que se separa, se guarda, se entrega a alguien o se vuelve a usar, en vez de ir a disposición final, cuenta aquí. Si contrataron a alguien para retirar algo, esa decisión también cuenta.',
+    iso:'ISO 59004 · recuperar valor', isoName:'Recuperar valor',
     actions:[
       'Separar los residuos en origen, por tipo',
       'Guardar los residuos separados hasta que alguien los aproveche',
@@ -1224,7 +1344,7 @@ const BLOCKS = [
       'Compostar los residuos orgánicos o mandarlos a biodigestión',
       'Recuperar materiales desde instalaciones o equipos en desuso',
       'Reusar o recircular el agua',
-      'Tratar las aguas residuales antes de descargarlas',
+      'Tratar las aguas residuales para recuperar agua, nutrientes o energía',
       'Hacer seguimiento del destino final de los residuos',
       'Recuperar energía junto con materiales (por ejemplo, biogás)',
       'Recuperar y reutilizar el calor de los procesos'
@@ -1234,8 +1354,8 @@ const BLOCKS = [
     id:'B4',
     title:'Lo que hacen por el entorno donde operan',
     desc:'El territorio, el agua, el suelo, la gente que vive alrededor.',
-    help:'Sal por un momento del proceso productivo y mira alrededor de las instalaciones. ¿Han recuperado un espacio dañado, protegido un sector del terreno, o cambiado alguna práctica para cuidar el suelo o el agua del lugar donde operan? Si no han hecho nada de esto, dejarlo vacío es una respuesta legítima: hay rubros donde no aplica.',
-    iso:'ISO 59004 §6.5', isoName:'Regenerar ecosistemas',
+    help:'Sal por un momento del proceso productivo y mira alrededor de las instalaciones. ¿Han recuperado un espacio dañado, protegido un sector del terreno, o cambiado alguna práctica para cuidar el suelo o el agua del lugar donde operan? Si no han hecho nada de esto, dejarlo vacío es una respuesta legítima, porque hay rubros donde no aplica.',
+    iso:'ISO 59004 · regenerar ecosistemas', isoName:'Regenerar ecosistemas',
     actions:[
       'Limpiar suelo o agua contaminados por la operación',
       'Cuidar la biodiversidad del lugar donde operan',
@@ -1248,26 +1368,30 @@ const BLOCKS = [
   {
     id:'B5',
     title:'Lo que hacen con otros',
-    desc:'Lo que sale de las cuatro paredes: gente, redes, conocimiento, mercado.',
-    help:'Piensa en la última reunión, capacitación, feria o conversación con alguien de fuera de la empresa donde se habló de residuos, materiales, reúso o sostenibilidad. También cuenta lo que le enseñan al equipo y lo que le cuentan al cliente.',
-    iso:'ISO 59004 §6.6', isoName:'Apoyar la transición',
+    desc:'Lo que hacen más allá de la propia organización, como gente, redes, conocimiento y mercado.',
+    help:'Piensa en la última reunión, capacitación, seminario o conversación con alguien de fuera de la organización donde se habló de residuos, materiales, reúso o sostenibilidad. También cuenta lo que le enseñan al equipo y lo que le cuentan al cliente.',
+    iso:'ISO 59004 · apoyar la transición', isoName:'Apoyar la transición',
     actions:[
       'Capacitar al equipo en economía circular',
       'Participar en redes, mesas o programas de economía circular',
-      'Colaborar con otras organizaciones: cadena, universidades, comunidad',
+      'Colaborar con otras organizaciones (cadena, universidades, comunidad)',
       'Contar al mercado lo que están haciendo',
       'Poner sello o etiqueta ambiental a productos o servicios',
       'Ayudar a que los clientes cambien la forma en que usan el producto',
-      'Entregar información sobre de qué está hecho el producto y qué hacer al final de su vida',
-      'Empujar políticas públicas circulares'
+      'Informar de qué está hecho el producto y qué hacer al final de su vida',
+      'Empujar políticas públicas circulares',
+      'Probar una forma nueva de hacer o de ofrecer (un proceso, un material o un modelo de negocio circular)',
+      'Desarrollar soluciones circulares con universidades, centros de investigación o emprendimientos nuevos',
+      'Apoyar o participar en iniciativas comunitarias de reparación o reúso que enseñan a otros',
+      'Buscar financiamiento, inversión o seguros que reconozcan la circularidad de un proyecto'
     ]
   },
   {
     id:'B5b',
     title:'Lo que saben de lo que circula',
-    desc:'Poder seguirle la pista a los materiales y a los productos: de dónde vienen, qué llevan y adónde van.',
-    help:'Piensa en una pregunta simple: si un cliente devuelve un producto, o un proveedor cambia un material, ¿saben de qué lote se trata y qué lleva adentro? Una planilla, una etiqueta o un código en la caja ya cuentan. También cuenta lo que intercambian con otros: datos sobre materiales o sobre cómo recuperarlos.',
-    iso:'ISO 59004 §6.6', isoName:'Apoyar la transición',
+    desc:'Poder seguirle la pista a los materiales y a los productos, es decir, de dónde vienen, qué contienen y adónde van.',
+    help:'Piensa en una pregunta simple. Si un cliente devuelve un producto, o un proveedor cambia un material, ¿saben de qué lote se trata y qué materiales contiene? Una planilla, una etiqueta o un código en la caja ya cuentan. También cuenta lo que intercambian con otros, como datos sobre materiales o sobre cómo recuperarlos.',
+    iso:'ISO 59004 · apoyar la transición', isoName:'Apoyar la transición',
     actions:[
       'Registrar de qué proveedor o lote viene cada material que usan',
       'Saber a qué clientes o lotes salió cada producto, para poder recuperarlo si hace falta',
@@ -1279,8 +1403,8 @@ const BLOCKS = [
   {
     id:'B6',
     title:'Con qué cuentan hoy para medir',
-    desc:'Lo que ya les permite saber cuánto. No es una acción circular: es la capacidad de ponerle número a las que sí lo son.',
-    help:'No pienses en proyectos, piensa en instrumentos y registros. ¿Hay un medidor, una planilla, un informe que alguien revisa? Aunque lo hayan puesto por otra razón (el gasto en energía, una exigencia del banco), sirve igual.',
+    desc:'Lo que ya les permite saber cuánto. Es la capacidad de medir impactos, es decir, ponerle número a los efectos de sus acciones y operaciones.',
+    help:'No pienses en proyectos, piensa en instrumentos y registros. ¿Hay un medidor, una planilla, un informe que alguien revisa? Aunque lo hayan puesto por otra razón (gasto en energía, exigencia del banco), sirve igual.',
     iso:MED_A, isoName:'Capacidad de medición',
     cap:true,
     actions:[
@@ -1295,22 +1419,22 @@ const BLOCKS = [
     id:'B7',
     title:'Lo que les exigen y lo que certifican',
     desc:'Puede que no lo llamen economía circular. Sirve saberlo igual.',
-    help:'Piensa en lo que su organización declara, informa o certifica cada año, y en lo que alguien de fuera les revisa. Cuenta tanto lo que hacen porque la ley lo pide como lo que decidieron certificar por su cuenta. Si no están seguros de qué les aplica, marquen solo lo que sepan con certeza: esto no es una declaración legal.',
+    help:'Piensa en lo que tu organización declara, informa o certifica cada año, y en lo que alguien de fuera revisa. Cuenta tanto lo que hacen porque la ley lo pide como lo que decidieron certificar por su cuenta. Si no tienes certeza de qué aplica, marca solo lo que sepas con seguridad.',
     iso:CUMP_A, isoName:'Exigencias y certificaciones',
     cump:true,
     actions:[
-      {t:'Nos hacemos cargo de los productos que ponemos en el mercado cuando terminan su vida útil, porque la ley lo exige', ob:true,
-       ask:'¿Por cuáles productos?', ph:'Ej.: envases y embalajes, neumáticos, textiles, aparatos eléctricos'},
+      {t:'Nos hacemos cargo de los productos que ponemos en el mercado cuando terminan su vida útil', ob:true,
+       ask:'¿Por cuáles productos?', ph:'Por ejemplo, envases y embalajes, neumáticos, textiles, aparatos eléctricos'},
       {t:'Declaramos ante la autoridad los residuos que generamos', ob:true},
       {t:'Declaramos ante la autoridad los residuos peligrosos que generamos', ob:true},
       {t:'Tenemos vigente el permiso o la autorización ambiental que nos exigen para operar', ob:true},
       {t:'Cumplimos la normativa sobre plásticos de un solo uso', ob:true},
       {t:'Tenemos una certificación bajo norma ISO', sg:true,
-       ask:'¿Cuál o cuáles?', ph:'Ej.: 14001 gestión ambiental, 9001 calidad, 50001 energía'},
+       ask:'¿Cuál o cuáles?', ph:'Por ejemplo, 14001 gestión ambiental, 9001 calidad, 50001 energía'},
       {t:'Tenemos sello o etiqueta ambiental en algún producto o servicio',
-       ask:'¿Cuál o cuáles?', ph:'Ej.: sello de reciclabilidad, etiqueta de eficiencia energética, sello orgánico'},
+       ask:'¿Cuál o cuáles?', ph:'Por ejemplo, sello de reciclabilidad, etiqueta de eficiencia energética, sello orgánico'},
       {t:'Firmamos un acuerdo o compromiso voluntario con la autoridad o con nuestro sector',
-       ask:'¿Cuál o cuáles?', ph:'Ej.: APL de su sector, acuerdo con el municipio, compromiso gremial'},
+       ask:'¿Cuál o cuáles?', ph:'Por ejemplo, APL de su sector, acuerdo con el municipio, compromiso gremial'},
       {t:'Medimos nuestra huella de carbono', vx:true},
       {t:'Medimos nuestra huella de agua', vx:true},
       {t:'Hacemos reportes de sostenibilidad'}
@@ -1318,49 +1442,11 @@ const BLOCKS = [
   }
 ];
 
-/* Áreas de objetivo — CATÁLOGO OCULTO. El usuario nunca lo ve como menú. */
-const GOALS = [
-  {id:1, g:'Gastar menos en insumos y materia prima',
-   iso:'reducción de los flujos de entrada de recursos', ref:'ISO 59010 §4.1',
-   keys:['B1b-1','B1b-3','B1b-4','B1b-8','B1b-9','B1b-10','B1-3','B1-0','B1b-14','B1b-16','B1-4','B1-6']},
-  {id:2, g:'Que los equipos y activos duren más',
-   iso:'retención del valor de los recursos en uso', ref:'ISO 59004 §6.3',
-   keys:['B2-2','B2-3','B2-4','B2-5','B2-6','B2-7','B2-8','B2-14','B2-15','B1-1','B1-2','B2-0','B2-1','B1-5']},
-  {id:3, g:'Gastar menos en la gestión de residuos',
-   iso:'reducción de residuos y emisiones', ref:'ISO 59010 §5.1, Figura 4',
-   keys:['B3-0','B3-1','B3-2','B3-5','B3-6','B3-10','B1b-8','B6-2','B1-0','B1b-15','B3-3','B3-4','B3-7']},
-  {id:4, g:'Bajar el gasto en energía',
-   iso:'reducción del consumo de energía', ref:'ISO 59010 §4.1',
-   keys:['B1b-11','B3-12','B1b-12','B6-0','B1b-15','B3-11']},
-  {id:5, g:'Bajar el gasto en agua',
-   iso:'reducción del consumo de agua', ref:'ISO 59010 §4.1',
-   keys:['B3-8','B3-9','B1b-13','B6-1','B1b-15']},
-  {id:6, g:'Cumplir la normativa sin sobresaltos',
-   iso:'gestión del riesgo regulatorio y trazabilidad de recursos', ref:'ISO 59004 §5',
-   /* Las acciones de B7 salieron del conteo circular (v0.17): no se priorizan, así que no
-      pueden ser claves de un objetivo. Este objetivo se lee ahora desde las acciones
-      operativas que sostienen el cumplimiento — que es lo que la organización sí trabaja. */
-   keys:['B3-0','B3-1','B3-10','B3-9','B6-2','B1b-4','B1b-5','B3-3']},
-  {id:7, g:'Responder a las exigencias de nuestros clientes',
-   iso:'posicionamiento en la red de valor', ref:'ISO 59010 §5.2',
-   keys:['B5-4','B1b-4','B1b-6','B5-5','B5-6','B1-7','B1b-2','B1b-5']},
-  {id:8, g:'Generar ingresos con lo que hoy desaprovechamos',
-   iso:'reposicionamiento del modelo de creación de valor', ref:'ISO 59010 §5.2',
-   keys:['B1-8','B1b-0','B2-9','B2-10','B2-14','B1b-10','B2-13','B2-6','B2-11','B2-12']},
-  {id:9, g:'Mejorar el desempeño de nuestros proveedores',
-   iso:'ampliación de la esfera de influencia', ref:'ISO 59010 §5.2',
-   keys:['B1b-6','B1b-7','B4-4','B5-2']},
-  {id:10, g:'Que nos reconozcan por lo que hacen',
-   iso:'comunicación del desempeño circular', ref:'ISO 59004 §6.6',
-   keys:['B5-3','B5-4','B5-1','B5-7','B5-0']},
-  {id:11, g:'Cuidar el entorno donde operan',
-   iso:'resiliencia de los ecosistemas', ref:'ISO 59004 §6.5',
-   keys:['B4-0','B4-1','B4-2','B4-3','B4-5','B4-4','B6-3']}
-];
+
 
 /* ---------- estado ---------- */
-const S = { gest:{}, verif:{}, rubro:'', pais:'', region:'', comuna:'', paisLac:'', marks:{}, scope:{}, picks:[], sumar:{},
-  viab:{}, objChk:null, meas:{}, libre:[], detalle:{}, tyc:null, correo:'', encuesta:{},
+const S = { verif:{}, rubro:'', pais:'', region:'', comuna:'', paisLac:'', marks:{}, scope:{}, picks:[], sumar:{},
+  libre:[], detalle:{}, tyc:null, correo:'', encuesta:{},
   folio:null, sesionId:null, inicio:new Date().toISOString() };
 let cur = 0;          // bloque actual
 let scene = 0;
@@ -1369,11 +1455,11 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
 /* ---------- navegación ---------- */
-const PROG = {1:1,h1:1.5,h2:2,2:2.5,'3l':4,G:4.8,h4:5.1,4:5.4,5:6.4,6:7.4,h3:8.2,'6f':9,Rep:10,Enc:10};
-const MOV = {1:'Antes de partir',h1:'Antes de partir',h2:'Antes de partir',
-  2:'1 de 3 · Reconocer','3l':'1 de 3 · Reconocer',4:'1 de 3 · Reconocer',
-  G:'2 de 3 · Cómo se organizan',h4:'1 de 3 · Reconocer',
-  5:'3 de 3 · Ver tu nivel',6:'3 de 3 · Ver tu nivel',h3:'3 de 3 · Ver tu nivel','6f':'3 de 3 · Ver tu nivel',
+const PROG = {1:1,h1:1.5,h2:2,2:2.5,'3l':4,h4:5.1,4:5.4,5:6.4,6:7.4,h3:8.2,'6f':9,Rep:10,Enc:10};
+const MOV = {1:'Antes de comenzar',h1:'Antes de comenzar',h2:'Antes de comenzar',
+  2:'1 de 2 · Reconocer','3l':'1 de 2 · Reconocer',4:'1 de 2 · Reconocer',
+  h4:'1 de 2 · Reconocer',
+  5:'2 de 2 · Ver tu nivel',6:'2 de 2 · Ver tu nivel',h3:'2 de 2 · Ver tu nivel','6f':'2 de 2 · Ver tu nivel',
   Rep:'Tu informe',Enc:'Cómo te resultó'};
 function go(n){
   $$('.scene').forEach(s=>s.classList.remove('on'));
@@ -1383,7 +1469,7 @@ function go(n){
   $('#fill').style.width = (prog/10*100)+'%';
   $('#railtxt').textContent = MOV[n] || '';
   window.scrollTo({top:0,behavior:'instant'});
-  if(n==='G') renderGest();
+  if(n===4) renderReveal();   /* v0.50 · F4: se repinta también al volver desde Alcance o Brecha */
   if(n===5) renderScope();
   if(n==='6f') renderFinale();
   if(n==='Rep') renderGate();
@@ -1430,7 +1516,7 @@ function chkPaso1(){
   $('#fPaisLac').style.display = esLac ? '' : 'none';
   S.paisLac = esLac ? $('#paislac').value : '';
   $('#b1').disabled = !(S.tipoorg && (!pideTam || S.tam) && S.rubro && S.pais
-    && (!esCL || (S.region && S.comuna)) && (!esLac || S.paisLac));
+    && (!esCL || (S.region && S.comuna)) && (!esLac || S.paisLac) && !!S.tyc);
 }
 $('#tipoorg').onchange = $('#tam').onchange = $('#rubro').onchange = $('#pais').onchange
   = $('#region').onchange = $('#comuna').onchange = $('#paislac').onchange = chkPaso1;
@@ -1441,6 +1527,10 @@ function label(a){
   return (S.pais==='CL' && a.CL) ? a.CL : a.t;
 }
 function startBlocks(){ cur = 0; renderBlock(); go('h1'); }
+/* D25 · si hay acciones en cada área que aplica, la pantalla de Alcance no tiene nada que preguntar: se salta. */
+const hayVacios = () => BLOCKS.some(b => esCirc(b.id) && blockCount(b.id)===0);
+function irAlcance(){ if(hayVacios()) go(5); else showGaps(); }
+function volverDeBrecha(){ if(hayVacios()) go(5); else go(4); }
 function backToBlocks(){ cur = BLOCKS.length-1; renderBlock(); go(2); }
 
 function renderBlock(){
@@ -1488,18 +1578,32 @@ function renderBlock(){
 }
 const DET_LEN = 120;
 function setDetalle(k,v){ S.detalle[k] = v.slice(0,DET_LEN); }
-function toggleVerif(k){ S.verif[k] = !S.verif[k]; renderBlock(); }
+/* v0.43 · renderBlock() reconstruye la lista y el foco caía al <body>. Se devuelve al botón
+   que se pulsó, para quien navega con teclado o lector de pantalla. */
+function renderKeep(k, dv){
+  const a = document.activeElement;
+  const enLista = !a || a===document.body || $('#blist').contains(a);
+  renderBlock();
+  if(!enLista) return;
+  const t = document.querySelector('#r-'+k+' .opt[data-v="'+dv+'"]');
+  if(t) t.focus({preventScroll:true});
+}
+function toggleVerif(k){ S.verif[k] = !S.verif[k]; renderKeep(k,'v'); }
 function mark(k,v){
   S.marks[k] = (S.marks[k]===v) ? undefined : v;
   /* Si se desmarca, el detalle escrito deja de tener objeto y se descarta con ella. */
   if(!S.marks[k] && S.detalle[k]) delete S.detalle[k];
   if(!S.marks[k] && S.verif[k]) delete S.verif[k];
-  renderBlock();
+  const b = byBlock(k.split('-')[0]);
+  renderKeep(k, (b.cap||b.cump) ? 'b' : v);
 }
 function tally(){
   const b = BLOCKS[cur];
   const n = b.actions.filter((_,i)=>S.marks[b.id+'-'+i]>0).length;
-  $('#btally').innerHTML = n ? `Marcaste <b>${n}</b> en este bloque. Lo que dejaste en blanco lo vuelves a ver más adelante.` : 'Marca solo lo que sí hacen. Lo demás lo dejas en blanco.';
+  /* v0.50 · F3: solo los bloques circulares sin marcas reaparecen en Alcance. */
+  $('#btally').innerHTML = n ? `Marcaste <b>${n}</b> en este bloque.`
+    : esCirc(b.id) ? 'Marca solo lo que sí hacen. Si el bloque queda en blanco, lo vuelves a ver más adelante.'
+    : 'Marca solo lo que sí hacen. Lo demás lo dejas en blanco.';
 }
 function nextBlock(){
   if(cur<BLOCKS.length-1){
@@ -1508,14 +1612,13 @@ function nextBlock(){
     if(cur===Math.ceil(BLOCKS.length/2)){
       const N = nivelCirc();
       pausa('mitad', `<h3>Vas en la mitad</h3>
-        <p class="small">Llevas <b>${N.n}</b> ${N.n===1?'práctica circular reconocida':'prácticas circulares reconocidas'}.
+        <p class="small">Llevas <b>${N.n}</b> ${N.n===1?'acción circular reconocida':'acciones circulares reconocidas'}.
         Quedan ${BLOCKS.length-cur} bloques.</p>
-        <div style="display:flex;justify-content:center;margin:14px 0 4px">${tlHTML(N.sem,true)}</div>
-        <p class="small" style="opacity:.85">Tu semáforo hasta ahora. Se completa al final.</p>
+        <div style="max-width:300px;margin:14px auto 4px">${miniBar(N.cnt)}</div>
+        <p class="small" style="opacity:.85">Así se reparte hasta ahora lo que reconociste.</p>
         <div class="dato"><div class="dl">Un dato de la norma</div>
         Antes de reparar o reciclar, la ISO 59004 propone dos preguntas previas. <b>Rechazar</b> es preguntarse si de verdad hace falta el recurso.
-        <b>Repensar</b> es ver si se puede cumplir la misma función de otra forma, por ejemplo compartiendo o dando un servicio.
-        <span class="rf">Fuente: ISO 59004</span></div>`);
+        <b>Repensar</b> es ver si se puede cumplir la misma función de otra forma, por ejemplo compartiendo o dando un servicio.</div>`);
     }
   } else { renderLibre(); go('3l'); }
 }
@@ -1563,36 +1666,74 @@ const CUMP = MED_A;  /* alias heredado; B6 sigue siendo capacidad de medición *
 const NO_CIRC = [MED_A, CUMP_A];
 const esCirc = id => !NO_CIRC.includes(byBlock(id).iso);
 const markedCirc = () => Object.entries(S.marks).filter(([k,v])=>v>0 && esCirc(k.split('-')[0]));
-const actObj = k => { const [id,i]=k.split('-'); return byBlock(id).actions[+i]; };
 const AREA_BLURB = {
-  'ISO 59004 §6.2':'Las decisiones de diseño y de compra que incorporan circularidad antes de producir.',
-  'ISO 59004 §6.3':'Lo que mantiene productos, piezas y activos en uso el mayor tiempo posible.',
-  'ISO 59004 §6.4':'Lo que hacen para que materiales, agua y residuos vuelvan al ciclo en vez de perderse.',
-  'ISO 59004 §6.5':'Las acciones que devuelven condiciones al entorno donde operan: suelo, agua, biodiversidad, clima.',
-  'ISO 59004 §6.6':'Lo que hacen con otros (equipo, redes, mercado) para que la circularidad avance más allá de la propia organización.',
-  [MED_A]:'Con qué cuentan hoy para ponerle número a lo que hacen. Habilita la medición; no es en sí una acción circular.',
-  [CUMP_A]:'Lo que les exigen por ley y lo que decidieron certificar. Es el piso desde el que se mide la circularidad, no circularidad en sí.'
+  'ISO 59004 · crear valor':'Las decisiones de diseño y de compra que incorporan circularidad antes de producir.',
+  'ISO 59004 · retener valor':'Lo que mantiene productos, piezas y activos en uso el mayor tiempo posible.',
+  'ISO 59004 · recuperar valor':'Lo que hacen para que materiales, agua y residuos vuelvan al ciclo en vez de perderse.',
+  'ISO 59004 · regenerar ecosistemas':'Las acciones que devuelven condiciones al entorno donde operan, como suelo, agua, biodiversidad y clima.',
+  'ISO 59004 · apoyar la transición':'Lo que hacen con otros (equipo, redes, mercado) para que la circularidad avance más allá de la propia organización.',
+  [MED_A]:'Con qué cuentan hoy para medir los efectos de sus acciones y operaciones. Habilita la medición.',
+  [CUMP_A]:'Lo que les exigen por ley y lo que decidieron certificar. Es el piso desde el que se mide la circularidad.'
 };
 
 
-/* ===== v0_36 · NIVEL Y SEMÁFORO: DOS LECTURAS =====
-   UMBRALES PROVISORIOS, propuestos por Claude el 31-10-2026 a partir del principio de CZ
-   («hacer muchas acciones sin medir es más circular que hacer solo una y que esté en la estrategia»).
-   No están validados. Se calibran con casos reales.
-   NIVEL (0 a 100) = cuánto camino hay recorrido
-     = 50% amplitud (áreas con acciones / áreas que aplican) + 50% volumen (acciones / volRef, tope 1).
-     No mira la profundidad: eso lo lee el semáforo.
-   SEMÁFORO = cuánto se incorpora a la gestión
-     = nivel promedio de las acciones (1 a 4), con cortes en 1,5 / 2,5 / 3,5. */
+/* ===== v0_42 · NIVEL Y PROFUNDIDAD: DOS LECTURAS =====
+   NIVEL · semáforo D (14-11-2026). Reemplaza el semáforo v2 de la v0.42-v0.43. El inventario del
+   catálogo sale del puntaje: la cantidad no se mide contra las 78 alternativas, porque el listado
+   incluye acciones que no aplican a cada organización y no se sabe cuáles (CZ, 14-11-2026).
+   Parámetros propuestos por Claude, calibrados contra las estimaciones «al ojo» de CZ (13-11)
+   y la sesión real de la maestranza. CZ eligió esta fórmula el 14-11-2026 y aceptó que los
+   casos 4 y 13 del set simulado queden bajo sus estimaciones del 13-11 (55 y 43).
+   NIVEL (0 a 100) = 100 × ( pesoAmp × amplitud  +  (1 − pesoAmp) × cantidad × madurez )
+     amplitud = áreas ISO 59004 con acciones ÷ áreas que aplican
+     cantidad = 1 − e^( −n ÷ n0 ), con n = acciones circulares marcadas. Sin denominador de
+                inventario: declarar «no aplica» no mueve el nivel (solo la amplitud).
+     madurez  = P ÷ n, el nivel medio ponderado de lo marcado (UMB.pesos, 0,35 a 1,00)
+       P = suma de puntos de las acciones circulares marcadas, según su nivel
+     Producto: ni la cantidad ni la madurez puntúan solas. Subir una acción de nivel nunca baja
+     el puntaje; agregar una acción en «la hacen» puede bajarlo hasta 1 punto si diluye la
+     madurez media (3.000 pruebas aleatorias, 14-11-2026). El 100 sin bono pide 63 acciones en «en la estrategia»; con las cinco señales de bono, 26 (cálculo de 18-11-2026, cinco áreas cubiertas).
+   BONO POR VERIFICACIÓN EXTERNA (v0.45, pedido de CZ 15-11-2026): nivel final =
+     mínimo(100, base + bono). Bono = bonoVerif × señales, con tope bonoMax. Señales (B7):
+     certificación ISO, sello o etiqueta y acuerdo voluntario puntúan al marcarse, porque un
+     externo interviene por definición; las huellas de carbono y de agua solo si además
+     respondieron «Sí, la verifica un externo». El informe muestra el bono por separado.
+   PROFUNDIDAD = en qué nivel se concentra lo que haces (1 a 4), solo según los niveles marcados.
+     · Con menos de PROF.minN acciones no se asigna estado. Más de PROF.mayoria en el nivel 1 = r;
+       en los niveles 3-4 = v3 (v4 si la mayoría está en el 4); al menos PROF.mix en el nivel 1 y
+       en los niveles 3-4 = avance desigual (mix); si no, a. */
 const UMB = {
-  pesoAmp:.5, pesoVol:.5, volRef:30,
+  pesos:[0.35, 0.40, 0.80, 1.00],   /* la hacen, la miden, la gestionan, en la estrategia (miden 0,50 → 0,40 en v0.45) */
+  pesoAmp:0.10,                      /* peso de la amplitud de áreas */
+  n0:12,                             /* escala de la cantidad: con 12 acciones marcadas, cantidad = 63% */
+  bonoVerif:2,                       /* puntos por señal de verificación externa */
+  bonoMax:10,                        /* tope del bono (las 5 señales) */
   tramos:[[0,'Alistando el viaje'],[20,'Primeros kilómetros'],[40,'En ruta'],[60,'Buen ritmo'],[80,'Mucho camino andado']],
-  semCortes:[1.5,2.5,3.5],
   lecturaCorte:40   /* desde aquí la lectura conjunta habla de «mucho» camino */
 };
+const PROF = { minN:5, mayoria:0.5, mix:0.30 };
+/* Señales de verificación externa (bloque B7, índices del catálogo v0.38+4). Certificación,
+   sello y acuerdo puntúan al marcarse; las huellas solo con «Sí, la verifica un externo». */
+const VERIF_SENALES = [{k:'B7-5'},{k:'B7-6'},{k:'B7-7'},{k:'B7-8',vx:true},{k:'B7-9',vx:true}];
 /* Orden por nivel: de «la hacen» a «en la estrategia». Estable: dentro de un nivel se conserva el orden del catálogo. */
 const porNivel = arr => arr.map((x,i)=>[x,i]).sort((a,b)=>(a[0].v-b[0].v)||(a[1]-b[1])).map(x=>x[0]);
-const ISO5 = ['ISO 59004 §6.2','ISO 59004 §6.3','ISO 59004 §6.4','ISO 59004 §6.5','ISO 59004 §6.6'];
+const ISO5 = ['ISO 59004 · crear valor','ISO 59004 · retener valor','ISO 59004 · recuperar valor','ISO 59004 · regenerar ecosistemas','ISO 59004 · apoyar la transición'];
+function profundidad(cnt){
+  const n = cnt[0]+cnt[1]+cnt[2]+cnt[3];
+  if(!n) return {estado:'vacio', ef:[0,0,0,0]};
+  const [e1,e2,e3,e4] = cnt;
+  const ef = [e1,e2,e3,e4];
+  let estado;
+  if(n < PROF.minN) estado = 'poco';
+  else {
+    const p1 = e1/n, p34 = (e3+e4)/n, p4 = e4/n;
+    if(p1 > PROF.mayoria) estado = 'r';
+    else if(p34 > PROF.mayoria) estado = p4 > PROF.mayoria ? 'v4' : 'v3';
+    else if(p1 >= PROF.mix && p34 >= PROF.mix) estado = 'mix';
+    else estado = 'a';
+  }
+  return {estado, ef};
+}
 function nivelCirc(){
   const m = markedCirc(), n = m.length;
   const cnt=[0,0,0,0]; m.forEach(([,v])=>cnt[v-1]++);
@@ -1601,157 +1742,166 @@ function nivelCirc(){
     const bl = BLOCKS.filter(b=>b.iso===iso);
     const ks = m.filter(([k])=>bl.some(b=>b.id===k.split('-')[0]));
     const na = bl.every(b=>S.scope[b.id]==='na') && !ks.length;
-    const av = ks.length ? ks.reduce((a,[,v])=>a+v,0)/ks.length : 0;
-    return {iso, name:bl[0].isoName, n:ks.length, na, av,
-            col: na ? 'na' : !ks.length ? 'vacio' : av<2 ? 'r' : av<3 ? 'a' : 'v'};
+    return {iso, name:bl[0].isoName, n:ks.length, na};
   });
   const aplican = areas.filter(a=>!a.na).length;
   const cubiertas = areas.filter(a=>a.n>0).length;
   const amp = aplican ? cubiertas/aplican : 0;
-  const vol = Math.min(1, n/UMB.volRef);
-  const score = Math.round(100*(UMB.pesoAmp*amp + UMB.pesoVol*vol));
+  const puntos = m.reduce((a,[,v])=>a+UMB.pesos[v-1],0);
+  const alternativas = BLOCKS.filter(b=>esCirc(b.id) &&
+      !(S.scope[b.id]==='na' && !m.some(([k])=>k.split('-')[0]===b.id)))
+    .reduce((a,b)=>a+b.actions.length,0);
+  const cantidad = 1-Math.exp(-n/UMB.n0);
+  const madurez = n ? puntos/n : 0;
+  const base = Math.round(100*(UMB.pesoAmp*amp + (1-UMB.pesoAmp)*cantidad*madurez));
+  const senales = VERIF_SENALES.filter(sg=>S.marks[sg.k]>0 && (!sg.vx || S.verif[sg.k])).length;
+  const bono = Math.min(UMB.bonoMax, senales*UMB.bonoVerif);
+  const score = Math.min(100, base + bono);
   let tramo = UMB.tramos[0][1]; UMB.tramos.forEach(([t,nom])=>{ if(score>=t) tramo=nom; });
-  const c = UMB.semCortes;
-  const sem = !n ? 'r' : avg<c[0] ? 'r' : avg<c[1] ? 'a' : avg<c[2] ? 'v3' : 'v4';
-  return {n,cnt,avg,areas,aplican,cubiertas,amp,vol,score,tramo,sem};
+  const prof = profundidad(cnt);
+  return {n,cnt,avg,areas,aplican,cubiertas,amp,puntos,alternativas,cantidad,madurez,base,senales,bono,score,tramo,prof};
 }
-const SEMTXT = {
-  r: {t:'Lo hacen, falta medirlo',
-      d:'La mayor parte de lo que haces ocurre en el día a día y todavía no tiene un número detrás. Es lo más cercano para avanzar, porque ya existe.'},
-  a: {t:'Se mide, falta gestionarlo',
-      d:'Lo que haces ya tiene cifras o registros. El siguiente salto es dejar a alguien a cargo y acordar una forma de hacerlo.'},
-  v3:{t:'Bien gestionado, falta la estrategia',
-      d:'La mayor parte de lo que haces tiene responsable y una forma acordada. Lo que sigue es llevarlo al rumbo de la empresa: qué quieren lograr y cómo lo revisan.'},
-  v4:{t:'Parte de la estrategia',
-      d:'La mayor parte de lo que haces está en el rumbo de la empresa. Lo que sigue es ampliar a las áreas donde todavía no hay acciones.'}
+/* v0.45 · texto por tramo (relato, sin términos del método) y línea común. Redacción
+   aprobada por CZ el 15-11-2026 sobre borradores de Claude. */
+const TRAMOTXT = {
+  'Alistando el viaje':'Estás partiendo, y comenzar con mapa es una ventaja. El camino que se abre deja beneficios en la operación, en los costos y en cómo te ven tus clientes, y hoy diste el primer paso.',
+  'Primeros kilómetros':'Ya estás en movimiento, y buena parte del camino se recorre con lo que tu operación ya hace. Este es el tramo donde los avances se notan más rápido.',
+  'En ruta':'Llevas camino recorrido y se nota. Tus prácticas circulares ya son parte de cómo trabaja tu organización, y lo que viene es hacerlas rendir, para tu negocio y para quienes confían en él.',
+  'Buen ritmo':'Vas a buen paso. Lo que has construido ya trabaja por ti, y empieza a distinguir a tu organización entre las demás.',
+  'Mucho camino andado':'Tu organización está entre las que van abriendo camino, y a quienes lo abren se les reconoce. Lo que viene es sostener ese lugar y hacerlo valer.'
 };
-const tlHTML = (c,sm) => `<div class="tl${sm?' sm':''}" aria-hidden="true"><i class="r ${c==='r'?'on':''}"></i><i class="a ${c==='a'?'on':''}"></i><i class="v ${(c==='v3'||c==='v4')?'on':''} ${c==='v3'?'c3':''}"></i></div>`;
-function semHTML(N){
-  const st = SEMTXT[N.sem];
-  return `<div class="semwrap">${tlHTML(N.sem)}
-    <div class="semtxt"><div class="h">${N.n? st.t : 'Sin acciones reconocidas todavía'}</div>
-    <p class="small" style="margin:0">${N.n? st.d : 'Cuando marques acciones, el semáforo muestra cuánto de lo que haces ya está incorporado a la gestión.'}</p></div></div>
-    <div class="semcount">${['La hacen','La miden','La gestionan','En la estrategia'].map((l,i)=>
-      `<div><b style="color:var(--sem${i+1})">${N.cnt[i]}</b>${l}</div>`).join('')}</div>`;
+const TRAMOCOMUN = 'En cualquier punto del camino puedes empezar a prepararte para ISO 59001, la certificación en desarrollo, y seguir avanzando con las demás herramientas de Mapa Circular.';
+const PROFTXT = {
+  r: {t:'Lo hacen, falta medirlo',
+      d:'La mayor parte de lo que hacen ocurre en el día a día y todavía no tiene un número detrás. Es lo más cercano para avanzar, porque ya existe.'},
+  a: {t:'Se mide, falta gestionarlo',
+      d:'Lo que hacen ya tiene cifras o registros. El siguiente salto es dejar a alguien a cargo y acordar una forma de hacerlo.'},
+  v3:{t:'Bien gestionado, falta la estrategia',
+      d:'La mayor parte de lo que hacen tiene responsable y una forma acordada. Lo que sigue es llevarlo al rumbo de la organización, es decir, qué quieren lograr y cómo lo revisan.'},
+  v4:{t:'Parte de la estrategia',
+      d:'La mayor parte de lo que hacen está en el rumbo de la organización. Lo que sigue es ampliar a las áreas donde todavía no hay acciones.'},
+  mix:{t:'Avance desigual',
+      d:'Hay acciones que ya están en el rumbo de la organización y otras que recién se hacen, sin medir. Lo que sigue es llevar estas últimas al nivel de las más avanzadas.'},
+  poco:{t:'Todavía pocas acciones para leer la profundidad',
+      d:'Con al menos '+PROF.minN+' acciones se muestra en qué nivel se concentra lo que hacen. Por ahora, mira la distribución.'}
+};
+const NIVNOM = ['La hacen','La miden','La gestionan','En la estrategia'];
+/* Barra de distribución por nivel, en un solo tono: más oscuro, más arraigado. */
+function miniBar(cnt){
+  const t = cnt.reduce((a,b)=>a+b,0);
+  return t ? `<div class="mbar mini" aria-hidden="true">${cnt.map((c,i)=>c?`<div class="seg lv${i+1}" style="width:${c/t*100}%"></div>`:'').join('')}</div>` : '';
+}
+function profHTML(N){
+  const P = N.prof, st = PROFTXT[P.estado];
+  return `<div class="proftxt"><div class="h">${N.n? st.t : 'Sin acciones reconocidas todavía'}</div>
+    <p class="small" style="margin:0">${N.n? st.d : 'Cuando marques acciones, aquí verás en qué nivel se concentra lo que hacen.'}</p></div>
+    <div class="lvcount">${NIVNOM.map((l,i)=>
+      `<div style="border-top-color:var(--lv${i+1})"><b>${N.cnt[i]}</b>${l}</div>`).join('')}</div>`;
 }
 function nivelHTML(N){
   const idx = UMB.tramos.findIndex(([,nom])=>nom===N.tramo);
   return `<div class="scale"><div class="mk" style="left:${Math.max(1,Math.min(99,N.score))}%" data-v="${N.score}"></div></div>
     <div class="tramos">${UMB.tramos.map(([,nom],i)=>`<span class="${i===idx?'on':''}">${nom}</span>`).join('')}</div>
     <div class="scale-l"><span>Menos camino</span><span>Más camino</span></div>
-    <p class="small" style="margin-top:12px">Hoy tu organización está en <b>${N.tramo}</b> (${N.score} de 100):
-    ${N.cubiertas} de ${N.aplican} áreas que te aplican tienen acciones, y reconoces ${N.n} ${N.n===1?'acción':'acciones'}.</p>
-    <details class="why"><summary>¿Cómo se calcula?</summary>
-      <p>El nivel suma dos cosas: en cuántas de las áreas que te aplican hay acciones (50%) y cuántas acciones
-      reconoces (50%, con tope en ${UMB.volRef}). Hacer muchas cosas suma camino aunque todavía no se midan.
-      El semáforo es otra lectura: mira en qué nivel se concentra lo que haces. Es una escala del método y
-      todavía no te compara con otras organizaciones. Esa comparación llegará cuando haya suficientes
-      respuestas de tu rubro.</p>
-      <p class="prov">Umbrales provisorios de la versión de prueba. Pueden cambiar.</p></details>`;
+    <p class="small" style="margin-top:12px">Hoy tu organización está en <b>${N.tramo}</b> (${N.score} de 100${N.bono?`, incluye +${N.bono} por verificación externa declarada`:''}).
+    Hay acciones en ${N.cubiertas} de las ${N.aplican} áreas de la norma, y reconoces ${N.n} ${N.n===1?'acción':'acciones'}.</p>
+    ${N.n?`<p class="small" style="margin-top:8px">${TRAMOTXT[N.tramo]}</p>
+    <p class="small" style="opacity:.85">${TRAMOCOMUN}</p>`:''}`;
 }
-/* Lectura conjunta de nivel y semáforo. Cuatro frases fijas, sin generar texto. */
+/* Lectura conjunta de nivel y profundidad. Frases fijas, sin generar texto. */
 function lecturaConjunta(N){
   if(!N.n) return '';
   const camino = N.score>=UMB.lecturaCorte;
-  const k = N.sem==='r' ? 'r' : N.sem==='a' ? 'a' : 'v';
+  const e = N.prof.estado;
+  const k = e==='r' ? 'r' : e==='a' ? 'a' : (e==='v3'||e==='v4') ? 'v' : e;
   const T = {
-    'si-r': 'Hacen mucho, y casi no se ve en cifras. Es lo más cercano para avanzar: lo que ya existe necesita medirse.',
+    'si-r': 'Hacen mucho, y casi no se ve en cifras. Es lo más cercano para avanzar. Lo que ya existe necesita medirse.',
     'si-a': 'Hacen mucho y ya hay cifras detrás. Lo que sigue es dejar a alguien a cargo y acordar una forma de hacerlo.',
-    'si-v': 'Hacen mucho y lo llevan con orden. Lo que sigue es sostenerlo y llevar más de esto al rumbo de la empresa.',
-    'no-r': 'Están dando sus pasos iniciales y lo hacen en el día a día. Es un buen lugar para partir: ya hay prácticas que medir y áreas que sumar.',
+    'si-v': 'Hacen mucho y lo llevan con orden. Lo que sigue es sostenerlo y llevar más de esto al rumbo de la organización.',
+    'si-mix': 'Hacen mucho y el avance es desigual: hay acciones en el rumbo de la organización y otras que recién se hacen. Lo que sigue es llevar estas últimas al nivel de las más avanzadas.',
+    'si-poco': 'Las acciones son pocas y aun así suman camino. Sumar más permite leer mejor en qué nivel están.',
+    'no-r': 'Están dando sus pasos iniciales y lo hacen en el día a día. Es un buen lugar para comenzar. Ya hay acciones que medir y áreas que sumar.',
     'no-a': 'Hacen pocas cosas y ya las miden. El paso natural es sumar áreas y dejar a alguien a cargo.',
-    'no-v': 'Hacen pocas cosas, pero bien arraigadas. El paso natural es ampliar a más áreas.'
+    'no-v': 'Hacen pocas cosas, pero bien arraigadas. El paso natural es ampliar a más áreas.',
+    'no-mix': 'Hacen pocas cosas y el avance es desigual. El paso natural es sumar áreas y llevar las demás acciones al nivel de las más avanzadas.',
+    'no-poco': 'Están dando sus pasos iniciales. Con más acciones marcadas se podrá leer en qué nivel se concentran.'
   };
   return T[(camino?'si':'no')+'-'+k];
 }
-/* Cómo se organizan. Cinco preguntas, sin efecto en el cálculo: alimentan la lectura y «lo que viene». */
-const GQ = [
-  {id:'resp',  t:'Quién se encarga',     q:'¿Hay alguien con la tarea de ver estos temas?',
-   h:'Una persona, un comité o un cargo con ese encargo.'},
-  {id:'forma', t:'Forma acordada',       q:'¿Tienen una forma acordada de hacer las cosas?',
-   h:'Un procedimiento, una rutina o una planilla compartida, por ejemplo.'},
-  {id:'rumbo', t:'Lugar en el rumbo',    q:'¿La dirección tiene estos temas en su rumbo?',
-   h:'En la visión, en una política o en un compromiso con prioridades y objetivos.'},
-  {id:'rev',   t:'Revisión',             q:'¿Revisan cómo van?',
-   h:'Una conversación periódica sobre los avances ya cuenta.'},
-  {id:'red',   t:'Acuerdos con otros',   q:'¿Acuerdan cosas con proveedores, clientes u otras organizaciones?',
-   h:'Por ejemplo, devolver envases, compartir datos de materiales o entregar residuos a quien los aprovecha.'}
-];
-const GL = {si:'Sí', parte:'En parte o informal', no:'Todavía no'};
-function setGest(id,v){ S.gest = S.gest||{}; if(S.gest[id]===v) delete S.gest[id]; else S.gest[id]=v; renderGest(); }
-function renderGest(){
-  $('#glist').innerHTML = GQ.map(q=>{
-    const v = (S.gest||{})[q.id];
-    return `<div class="gq"><div class="qq">${q.q}</div><div class="qh">${q.h}</div>
-      <div class="go" role="radiogroup" aria-label="${esc(q.q)}">${['si','parte','no'].map(o=>
-        `<button class="chip" data-g="${o}" role="radio" aria-checked="${v===o}" aria-pressed="${v===o}" onclick="setGest('${q.id}','${o}')">${GL[o]}</button>`).join('')}</div></div>`;
-  }).join('');
-  const n = Object.keys(S.gest||{}).length;
-  $('#gtally').innerHTML = n
-    ? `Respondiste <b>${n}</b> de ${GQ.length}. Lo que dejes en blanco queda como «sin responder».`
-    : 'Responde lo que sepas. Lo que dejes en blanco queda como «sin responder».';
-}
-function gestHTML(){
-  return GQ.map(q=>{ const v=(S.gest||{})[q.id];
-    return `<div class="gchip"><span class="gd ${v||''}"></span><span class="gn">${q.t}</span><span class="gr">${v?GL[v]:'sin responder'}</span></div>`;
-  }).join('');
-}
-/* Lo que viene: pasos posibles, derivados de lo marcado y de lo respondido. Lectura del método, no dato del usuario. */
+/* Lo que viene: pasos posibles, derivados de lo marcado, por nivel. */
 function proximos(N){
-  const g = S.gest||{}, c = N.cnt, out = [];
-  const falta = id => g[id] && g[id]!=='si';
+  const c = N.prof.ef, out = [];
   const pl = (k,s,p) => k===1 ? s : p;
-  if(!N.n) return ['Volver a las prácticas y marcar las que sí hacen. Aunque sean pocas, ya son un punto de partida.'];
-  if(c[0]) out.push(`Medir ${pl(c[0],'la práctica que ya hacen','las '+c[0]+' prácticas que ya hacen')}. Con una cifra o un registro simple pasan a «La miden».`);
-  if(c[1] && (falta('resp')||falta('forma'))) out.push(`Dejar a alguien a cargo y acordar una forma de hacerlo en ${pl(c[1],'la práctica que ya miden','las '+c[1]+' prácticas que ya miden')}. Así pasan a «La gestionan».`);
-  if(c[2] && (falta('rumbo')||falta('rev'))) out.push(`Llevar al rumbo de la empresa, y revisar con regularidad, ${pl(c[2],'la práctica que ya gestionan','las '+c[2]+' prácticas que ya gestionan')}. Así llegan a «En la estrategia».`);
+  if(!N.n) return ['Volver a las acciones y marcar las que sí hacen. Aunque sean pocas, ya son un punto de partida.'];
+  if(c[0]) out.push(`Medir ${pl(c[0],'la acción que ya hacen','las '+c[0]+' acciones que ya hacen')}. Con una cifra o un registro simple pasan a «La miden».`);
+  if(c[1]) out.push(`Dejar a alguien a cargo y acordar una forma de hacerlo en ${pl(c[1],'la acción que ya miden','las '+c[1]+' acciones que ya miden')}. Así pasan a «La gestionan».`);
+  if(c[2]) out.push(`Llevar al rumbo de la organización, y revisar con regularidad, ${pl(c[2],'la acción que ya gestionan','las '+c[2]+' acciones que ya gestionan')}. Así llegan a «En la estrategia».`);
   const sinAcc = N.aplican-N.cubiertas;
-  if(sinAcc>0) out.push(`Sumar al menos una práctica en ${pl(sinAcc,'el área que te aplica y hoy no tiene acciones','cada una de las '+sinAcc+' áreas que te aplican y hoy no tienen acciones')}.`);
-  if(falta('red')) out.push('Acordar con un proveedor, un cliente u otra organización una práctica circular concreta, por ejemplo devolver envases o compartir datos de materiales.');
-  if(!out.length) out.push('Mantener lo que ya tienen y ampliarlo a nuevas prácticas. Hay una base firme para seguir.');
+  if(sinAcc>0) out.push(`Sumar al menos una acción en ${pl(sinAcc,'el área de la norma que hoy no tiene acciones','cada una de las '+sinAcc+' áreas de la norma que hoy no tienen acciones')}.`);
+  if(!out.length) out.push('Mantener lo que ya tienen y ampliarlo a nuevas acciones. Hay una base firme para seguir.');
   return out.slice(0,3);
 }
-/* Sello de partida circular: resume nivel y semáforo. Autodeclarado. */
+/* Sello de primer paso. Color y texto fijos, no cambia con el resultado; solo el mes y año (MM-AAAA) de generación.
+   Texto ajustado a pedido de CZ el 06-11-2026. Autodeclarado. */
 function selloSVG(N, uid, px){
-  const col = ({r:'#C75B39',a:'#D9A21B',v3:'#7BA05B',v4:'#2E7D5B'})[N.sem];
-  const w = N.tramo.split(' '), mid = Math.ceil(w.length/2);
-  const l1 = w.slice(0,mid).join(' '), l2 = w.slice(mid).join(' ');
+  const col = '#0A5A66';
   const F = 'font-family="Inter,Helvetica Neue,Arial,sans-serif"';
-  return `<svg viewBox="0 0 200 200" width="${px}" height="${px}" role="img" aria-label="Sello de partida circular. Nivel ${N.tramo}, ${N.score} de 100">
+  const _d = new Date(), mesAnio = String(_d.getMonth()+1).padStart(2,'0')+'-'+_d.getFullYear();
+  return `<svg viewBox="0 0 200 200" width="${px}" height="${px}" role="img" aria-label="Sello de primer paso. Has comenzado tu paso para una certificación. Estandarizar lo que haces en economía circular.">
     <defs><path id="sp-${uid}" d="M100,100 m-79,0 a79,79 0 1,1 158,0 a79,79 0 1,1 -158,0"/></defs>
     <circle cx="100" cy="100" r="97" fill="#fff" stroke="${col}" stroke-width="5"/>
     <circle cx="100" cy="100" r="64" fill="none" stroke="${col}" stroke-width="1.6" stroke-dasharray="3 4"/>
-    <text ${F} font-size="12" font-weight="700" fill="#0A5A66"><textPath href="#sp-${uid}" textLength="486" lengthAdjust="spacing">SELLO DE PARTIDA CIRCULAR · MAPA CIRCULAR · </textPath></text>
-    <text x="100" y="94" text-anchor="middle" font-family="Georgia,serif" font-size="44" font-weight="700" fill="#12211F">${N.score}</text>
-    <text x="100" y="109" text-anchor="middle" ${F} font-size="11" fill="#3A4E4B">de 100</text>
-    <text x="100" y="128" text-anchor="middle" ${F} font-size="13" font-weight="700" fill="#0A5A66">${l1}</text>
-    ${l2?`<text x="100" y="143" text-anchor="middle" ${F} font-size="13" font-weight="700" fill="#0A5A66">${l2}</text>`:''}
+    <text ${F} font-size="11.5" font-weight="700" fill="${col}"><textPath href="#sp-${uid}" textLength="484" lengthAdjust="spacing">HAS COMENZADO TU PASO PARA UNA CERTIFICACIÓN · </textPath></text>
+    <path d="M91 62l7 7 13-14" stroke="${col}" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="100" y="91" text-anchor="middle" ${F} font-size="10.5" font-weight="700" fill="#12211F">Estandarizar lo</text>
+    <text x="100" y="105" text-anchor="middle" ${F} font-size="10.5" font-weight="700" fill="#12211F">que haces en</text>
+    <text x="100" y="119" text-anchor="middle" ${F} font-size="10.5" font-weight="700" fill="#12211F">economía circular</text>
+    <text x="100" y="139" text-anchor="middle" ${F} font-size="7.5" letter-spacing="1.4" fill="#3A4E4B">MAPA CIRCULAR</text>
+    <text x="100" y="150" text-anchor="middle" ${F} font-size="7.5" letter-spacing="1.4" fill="#3A4E4B">${mesAnio}</text>
   </svg>`;
 }
 /* Pausas: se muestran una vez cada una. */
 const _pausas = {};
+/* v0.43 · la pausa recibe el foco, se cierra con Escape y devuelve el foco a donde estaba. */
+let _pausaPrev = null;
 function pausa(id, html){
   if(_pausas[id]) return; _pausas[id]=true;
-  $('#breakIn').innerHTML = html; $('#breakov').classList.add('on');
+  const ov = $('#breakov');
+  $('#breakIn').innerHTML = html;
+  const h = $('#breakIn h3'); ov.setAttribute('aria-label', h ? h.textContent : 'Pausa');
+  _pausaPrev = document.activeElement;
+  ov.classList.add('on');
+  const bt = ov.querySelector('.btn'); if(bt) bt.focus();
 }
-function cerrarPausa(){ $('#breakov').classList.remove('on'); }
+function cerrarPausa(){
+  const ov = $('#breakov'); if(!ov.classList.contains('on')) return;
+  ov.classList.remove('on');
+  if(_pausaPrev && document.contains(_pausaPrev)) _pausaPrev.focus({preventScroll:true});
+  _pausaPrev = null;
+}
+document.addEventListener('keydown', e=>{
+  const ov = $('#breakov'); if(!ov || !ov.classList.contains('on')) return;
+  if(e.key==='Escape'){ e.preventDefault(); cerrarPausa(); }
+  else if(e.key==='Tab'){ e.preventDefault(); const bt = ov.querySelector('.btn'); if(bt) bt.focus(); }
+});
 
 /* ---------- paso 4: REVELACIÓN ---------- */
-function reveal(){
+function reveal(){ go(4); }
+function renderReveal(){
   const tot = markedCirc().length;
-  go(4);
 
-  // conteo animado
+  // conteo animado (se limpia el anterior si se vuelve a esta escena)
   const el = $('#rn'); let n=0;
   const step = Math.max(1, Math.ceil(tot/28));
-  const t = setInterval(()=>{ n=Math.min(tot,n+step); el.textContent=n; if(n>=tot) clearInterval(t); }, 26);
+  clearInterval(window._rnT);
+  window._rnT = setInterval(()=>{ n=Math.min(tot,n+step); el.textContent=n; if(n>=tot) clearInterval(window._rnT); }, 26);
 
   $('#rc').textContent = tot===1 ? 'acción de economía circular' : 'acciones de economía circular';
   $('#rlede').innerHTML = tot
     ? `Cada acción quedó en el área de la norma que le corresponde. Abre el mapa y mira qué hacen en cada una y en qué nivel.`
-    : `No marcaste acciones. También es un punto de partida. En el paso siguiente revisamos contigo, área por área, qué te aplica.`;
+    : `No marcaste acciones. También es un punto de partida. En el paso siguiente pasamos otra vez por las áreas, por si algo quedó fuera.`;
 
-  // agrupar por área ISO: B1 y B1b son ambos §6.2. Cumplimiento se lee aparte, al final.
+  // agrupar por área ISO: B1 y B1b pertenecen a «crear valor». Cumplimiento se lee aparte, al final.
   const areas = [];
   BLOCKS.filter(b=>esCirc(b.id)).forEach(b=>{
     let a = areas.find(x=>x.iso===b.iso);
@@ -1781,80 +1931,88 @@ function reveal(){
 
   const h = markedCirc().filter(([,v])=>v===1).length;
   $('#rpull').innerHTML = h
-    ? `De esas, <b>${h}</b> ${h===1?'la hacen sin medirla':'las hacen sin medirlas'}. Ahí está tu terreno ganado: lo que ya hacen y todavía no aparece en ninguna cifra. Medirlo es el paso más cercano.`
-    : `Lo que marcaste ya lo mides o lo gestionas. Es una base firme para lo que sigue.`;
+    ? `De esas, <b>${h}</b> ${h===1?'la hacen sin medirla':'las hacen sin medirlas'}. Ahí está tu primera oportunidad, la de menor esfuerzo. Es lo que ya hacen y todavía no aparece en ninguna cifra. Medirlo es el paso más cercano.`
+    : `Lo que marcaste ya lo miden o lo gestionan. Es una base firme para lo que sigue.`;
 
-  /* v0_34 · el semáforo aparece desde la revelación */
-  { const N=nivelCirc(); $('#rpull').insertAdjacentHTML('beforeend', `<div style="display:flex;gap:10px;align-items:center;margin-top:12px">${tlHTML(N.sem,true)}<span class="small">Tu semáforo: <b>${N.n?SEMTXT[N.sem].t.toLowerCase():'sin acciones todavía'}</b>. Lo verás completo en tu resultado.</span></div>`); }
+  /* La profundidad aparece desde la revelación */
+  { const N=nivelCirc(); $('#rpull').insertAdjacentHTML('beforeend', `<div style="margin-top:12px">${miniBar(N.cnt)}<span class="small" style="display:block;margin-top:6px"><span class="kv">Tu profundidad</span> <b>${N.n?PROFTXT[N.prof.estado].t.toLowerCase():'sin acciones todavía'}</b>. La verás completa en tu resultado.</span></div>`); }
   // la desambiguación (MF-06) solo aparece si marcó algo en Impacto; Cumplimiento va al cierre
   const hasBorder = marked().some(([k])=>!esCirc(k.split('-')[0]));
   $('#rdisamb').style.display = hasBorder ? 'block' : 'none';
 }
 
 /* ---------- paso 5: ALCANCE ---------- */
+/* v0.49 · la pantalla deja de preguntar aplicabilidad (pedido de CZ del 15-11: no se obliga a
+   responder y no se ofrece «no nos aplica»). Ahora es una segunda mirada: cada bloque sin
+   marcas muestra sus acciones con los cuatro niveles, por si el bloque pasó de largo. La lista
+   de bloques se fija al entrar (_vac), para que un bloque no desaparezca mientras se marca. */
+let _vac = [];
 function renderScope(){
-  const vac = BLOCKS.filter(b=>esCirc(b.id) && blockCount(b.id)===0);
-  if(!vac.length){
+  _vac = BLOCKS.filter(b=>esCirc(b.id) && blockCount(b.id)===0).map(b=>b.id);
+  paintScope();
+}
+function paintScope(){
+  if(!_vac.length){
     $('#scope').innerHTML = `<div class="card"><h3>Marcaste algo en cada área</h3>
-      <p class="small">No hay nada que preguntar. Cada área te aplica, por declaración tuya.</p></div>`;
+      <p class="small">No queda nada que revisar aquí.</p></div>`;
     return;
   }
-  /* v0_32 · B-12 / B-25: para responder hay que poder ver qué acciones tiene el área.
-     B-15 / B-38: si el área aplica y no la trabajan, se puede elegir qué sumar (opcional). */
-  $('#scope').innerHTML = vac.map(b=>{
-    const acts = b.actions.map((a,i)=>({k:b.id+'-'+i, t:label(a)}));
-    const lista = S.scope[b.id]==='no'
-      ? `<p class="small" style="margin:16px 0 8px"><b>¿Alguna te interesaría sumar?</b> Márcala y quedará anotada en tu informe. Es opcional.</p>
-         <div class="sumlist">${acts.map(x=>`<button class="chip sumchip" aria-pressed="${!!S.sumar[x.k]}" onclick="toggleSumar('${x.k}')">${x.t}</button>`).join('')}</div>`
-      : `<details class="why" style="margin-top:14px"><summary>Ver las ${acts.length} acciones de esta área</summary>
-         <ul class="l4list" style="margin-top:8px">${acts.map(x=>`<li>${x.t}</li>`).join('')}</ul></details>`;
+  $('#scope').innerHTML = _vac.map(id=>{
+    const b = byBlock(id);
+    const rows = b.actions.map((a,i)=>{
+      const k = id+'-'+i, v = S.marks[k];
+      return `<div class="row ${v>0?'marked':''}" id="r-${k}">
+        <div class="txt">${label(a)}</div>
+        <div class="states">
+          <button class="opt" data-v="1" aria-pressed="${v===1}" onclick="scopeMark('${k}',1)">La hacen</button>
+          <button class="opt" data-v="2" aria-pressed="${v===2}" onclick="scopeMark('${k}',2)">La miden</button>
+          <button class="opt" data-v="3" aria-pressed="${v===3}" onclick="scopeMark('${k}',3)">La gestionan</button>
+          <button class="opt" data-v="4" aria-pressed="${v===4}" onclick="scopeMark('${k}',4)">En la estrategia</button>
+        </div></div>`;
+    }).join('');
+    const n = blockCount(id);
     return `<div class="card">
       <h3>${b.title}</h3>
-      <p class="small">No marcaste ninguna acción aquí.</p>
-      <div class="choice">
-        <button class="chip" aria-pressed="${S.scope[b.id]==='na'}" onclick="setScope('${b.id}','na')">No nos aplica</button>
-        <button class="chip" aria-pressed="${S.scope[b.id]==='no'}" onclick="setScope('${b.id}','no')">Sí nos aplica, pero no lo hacemos</button>
-      </div>${lista}
+      <p class="small">${b.desc}</p>
+      <div class="list">${rows}</div>
+      <p class="small" style="margin-top:10px">${n?`Marcaste <b>${n}</b> aquí.`:'Si no hay nada que marcar, sigue adelante.'}</p>
     </div>`;}).join('');
 }
-function quitarPick(k){ const i=S.picks.indexOf(k); if(i>=0) S.picks.splice(i,1); }
-function limpiarSumar(id){ Object.keys(S.sumar).filter(k=>k.split('-')[0]===id).forEach(k=>{ delete S.sumar[k]; quitarPick(k); }); }
-function setScope(id,v){ S.scope[id]=v; if(v!=='no') limpiarSumar(id); renderScope(); }
-function toggleSumar(k){ if(S.sumar[k]){ delete S.sumar[k]; quitarPick(k); } else S.sumar[k]=true; renderScope(); }
-const sumarKeys = () => Object.keys(S.sumar||{}).filter(k=>S.scope[k.split('-')[0]]==='no' && !(S.marks[k]>0));
+/* Mismo contrato que mark(), pero repinta esta pantalla y conserva el foco en el botón pulsado. */
+function scopeMark(k,v){
+  S.marks[k] = (S.marks[k]===v) ? undefined : v;
+  const a = document.activeElement, dentro = !a || a===document.body || $('#scope').contains(a);
+  paintScope();
+  if(dentro){ const t = document.querySelector('#r-'+k+' .opt[data-v="'+v+'"]'); if(t) t.focus({preventScroll:true}); }
+}
 
 /* ---------- paso 6: BRECHA ---------- */
 function showGaps(){
   const half = markedCirc().filter(([,v])=>v===1);  // solo la hacen, sin medir/gestionar
-  const real = BLOCKS.filter(b=>esCirc(b.id) && S.scope[b.id]==='no');
   /* Umbral proporcional: 2 de 17 no es lo mismo que 2 de 6 (hallazgo 9.3 de la auditoría). */
   const thin = BLOCKS.filter(b=>{const c=blockCount(b.id); return esCirc(b.id) && c>0 && c/b.actions.length<=(1/3);});
 
   let h = '';
   /* v0_34 · B-28 «mucho listado, falta gráfico»: barras por área, y las listas se abren a pedido. */
   { const N = nivelCirc(); const mx = Math.max(1,...N.areas.map(a=>a.n));
-    h += `<div class="card"><h3>Cómo se reparte lo que haces</h3>
+    h += `<div class="card"><h3>Cómo se reparte lo que hacen</h3>
       <p class="small" style="margin-bottom:10px">Cada barra es un área de la norma. El color es el nivel de cada acción.</p>
       <div class="hbars">${N.areas.map(a=>{
         const c=[1,2,3,4].map(l=>markedCirc().filter(([k,v])=>v===l && BLOCKS.find(b=>b.id===k.split('-')[0]).iso===a.iso).length);
-        return `<div class="hb"><span class="n">${a.name}</span><span class="b">${c.map((x,i)=>x?`<span style="width:${x/mx*100}%;background:var(--sem${i+1})"></span>`:'').join('')}</span><span class="c">${a.na?'—':a.n}</span></div>`;}).join('')}</div>
+        return `<div class="hb"><span class="n">${a.name}</span><span class="b">${c.map((x,i)=>x?`<span style="width:${x/mx*100}%;background:var(--lv${i+1})"></span>`:'').join('')}</span><span class="c">${a.na?'—':a.n}</span></div>`;}).join('')}</div>
       <div class="mlegend sans">${['Solo la hacen','La miden','La gestionan','En la estrategia'].map((l,i)=>`<span class="li"><span class="sw lv${i+1}"></span>${l}</span>`).join('')}</div></div>`; }
   if(half.length){
-    h += `<div class="card"><h3>Ya lo haces, pero no lo mides</h3>
+    h += `<div class="card"><h3>Ya lo hacen, pero no lo miden</h3>
       <p class="small" style="margin-bottom:14px">Son las más rápidas de avanzar. No hay que empezarlas,
-      solo medirlas, y con eso ya se pueden mostrar.</p>
+      solo medirlas, y con eso ya se pueden mostrar y hacerles seguimiento.</p>
       <details class="why"><summary>Ver las ${half.length} acciones</summary>
       ${half.map(([k])=>`<div class="gap"><div class="lab">Por medir</div>${actText(k)}</div>`).join('')}</details></div>`;
   }
   if(thin.length){
     h += `<div class="card"><h3>Áreas donde hay espacio para crecer</h3>
-      <p class="small" style="margin-bottom:14px">Marcaste algo en estas áreas, así que te aplican.
+      <p class="small" style="margin-bottom:14px">Ya marcaste algo en estas áreas.
       Hay espacio para sumar más.</p>
       ${thin.map(b=>`<div class="gap"><div class="lab">${blockCount(b.id)} de ${b.actions.length}</div>${b.title}</div>`).join('')}</div>`;
-  }
-  if(real.length){
-    h += `<div class="card"><h3>Áreas que te aplican y donde todavía no partes</h3>
-      ${real.map(b=>{const sm=sumarKeys().filter(k=>k.split('-')[0]===b.id); return `<div class="gap"><div class="lab">Por partir</div>${b.title}${sm.length?`<div class="small" style="margin-top:6px">Te interesa sumar:</div><ul class="nextl" style="margin-top:4px">${sm.map(k=>`<li>${actText(k)}</li>`).join('')}</ul>`:''}</div>`;}).join('')}</div>`;
   }
   if(!h) h = `<div class="card"><p>Por ahora no hay nada pendiente que mostrar aquí.</p></div>`;
   $('#gaps').innerHTML = h;
@@ -1873,43 +2031,38 @@ function buildReport(){
   const areas = ISO5.map(iso=>{
     const bs = BLOCKS.filter(b=>b.iso===iso);
     const acts = bs.flatMap(b=>b.actions.map((a,j)=>({k:b.id+'-'+j,v:S.marks[b.id+'-'+j],t:label(a),ob:typeof a==='object'&&!!a.ob}))).filter(x=>x.v>0);
-    const na = bs.every(b=>S.scope[b.id]==='na');
-    /* «Me aplica y no lo hago» es brecha declarada; no responder es otra cosa. */
-    const aplica = bs.some(b=>S.scope[b.id]==='no');
-    return {name:bs[0].isoName, iso, acts, na, aplica};
+    return {name:bs[0].isoName, iso, acts};
   });
 
   $('#report').innerHTML = `
   <div class="rep">
     <div class="rhead">
       <div><div class="rtitle">Autodeclaración de partida circular</div>
-        <div class="rsub">Mapa Circular · Punto de partida · ISO 59004</div></div>
-      <div class="rmeta">${hoy}${S.rubro?'<br>Rubro: '+esc(S.rubro):''}${S.tam?' · '+esc(S.tam):''}${S.pais==='CL'?'<br>Chile':(S.paisLac?'<br>'+esc(S.paisLac):'')}${S.region?' · '+esc(S.region):''}${S.comuna?' · '+esc(S.comuna):''}</div>
+        <div class="rsub">Mapa Circular · Punto de partida circular · primer paso hacia la ISO 59001 (en desarrollo)</div></div>
+      <div class="rmeta">${hoy}${S.rubro?'<br><span class="kv">Rubro</span> '+esc(S.rubro):''}${S.tam?' · '+esc(S.tam):''}${S.pais==='CL'?'<br>Chile':(S.paisLac?'<br>'+esc(S.paisLac):'')}${S.region?' · '+esc(S.region):''}${S.comuna?' · '+esc(S.comuna):''}</div>
     </div>
 
-    <div class="rsello">${selloSVG(N,'rep',118)}
-      <div><b>Sello de partida circular</b><br>
-        Nivel: <b>${N.tramo}</b> (${N.score} de 100)<br>
-        Semáforo: <b>${N.n?SEMTXT[N.sem].t:'sin acciones reconocidas'}</b><br>
+    <div class="rsello">${selloSVG(N,'rep',150)}
+      <div><b>Sello de primer paso</b><br>
+        <span class="kv">Nivel</span> <b>${N.tramo}</b><br>
+        <span class="kv">Profundidad</span> <b>${N.n?PROFTXT[N.prof.estado].t:'sin acciones reconocidas'}</b>${N.bono?`<br><span class="kv">Verificación externa declarada</span> <b>+${N.bono}</b>`:''}<br>
         <span class="small">${lecturaConjunta(N)}</span></div></div>
 
     <div class="rkpis">
       <div><b>${m.length}</b><span>acciones circulares reconocidas</span></div>
       <div><b>${half}</b><span>que aún no se miden</span></div>
       <div><b>${N.cnt[2]+N.cnt[3]}</b><span>que ya se gestionan o están en la estrategia</span></div>
-      <div><b>${(()=>{const c=areas.filter(a=>a.acts.length).length, d=areas.filter(a=>a.acts.length||a.aplica).length; return d?c+' de '+d:c;})()}</b><span>áreas de la norma cubiertas, de las que les aplican</span></div>
+      <div><b>${areas.filter(a=>a.acts.length).length} de ${areas.length}</b><span>áreas de la norma con acciones</span></div>
     </div>
-    <div class="rsem">${tlHTML(N.sem,true)}<div><b>Semáforo: ${N.n?SEMTXT[N.sem].t:'sin acciones reconocidas'}</b> · Nivel: <b>${N.tramo}</b> (${N.score} de 100)<br><span class="small">Escala del método, con umbrales provisorios. No compara todavía con otras organizaciones.</span></div></div>
-    ${half?`<p class="small" style="margin:6px 0 4px"><b>Las que aún no se miden:</b></p><ul class="rlist" style="margin-bottom:14px">${m.filter(([,v])=>v===1).map(([k])=>`<li>${actText(k)}</li>`).join('')}</ul>`:''}
+    <div class="rprof"><div><span class="kv">Profundidad</span> <b>${N.n?PROFTXT[N.prof.estado].t:'sin acciones reconocidas'}</b> · <span class="kv">Nivel</span> <b>${N.tramo}</b> (${N.score} de 100${N.bono?', incluye +'+N.bono+' por verificación externa declarada':''})<br><span class="small">Escala construida con lo que la organización declaró.</span><br><span class="small">${N.n?TRAMOTXT[N.tramo]:''}</span></div>${miniBar(N.cnt)}</div>
+    ${half?`<p class="small" style="margin:6px 0 4px"><b>Las que aún no se miden</b></p><ul class="rlist" style="margin-bottom:14px">${m.filter(([,v])=>v===1).map(([k])=>`<li>${actText(k)}</li>`).join('')}</ul>`:''}
 
     <h3 class="rh">1 · Lo que ya hacen, ordenado bajo la norma</h3>
     ${areas.map(a=>`<div class="rarea">
       <div class="ran">${a.name}</div>
       ${a.acts.length
         ? `<ul class="rlist">${porNivel(a.acts).map(x=>`<li>${x.t} <span class="rniv">${NIV[x.v]}</span>${x.ob?'<span class="rob">obligatoria</span>':''}</li>`).join('')}</ul>`
-        : `<p class="rempty">${a.na?'Declarada fuera de su operación.'
-            :a.aplica?'La organización declaró que esta área le aplica y que hoy no trabaja en ella. Es brecha declarada, no ausencia de dato.'
-            :'Sin acciones registradas en esta área. No se declaró si aplica o no.'}</p>`}
+        : `<p class="rempty">Sin acciones registradas en esta área.</p>`}
     </div>`).join('')}
 
     ${(()=>{const cap = BLOCKS.filter(b=>b.iso===MED_A)
@@ -1917,8 +2070,8 @@ function buildReport(){
       return cap.length ? `<div class="rarea">
         <div class="ran">Con qué cuentan para medir <span class="rref">capacidad habilitante</span></div>
         <ul class="rlist">${cap.map(x=>`<li>${x.t}</li>`).join('')}</ul>
-        <p class="rempty">No son acciones circulares y por eso no entran al conteo de arriba. Son lo que
-        permite ponerle número a las que sí lo son, y el punto de partida hacia la medición comparable de ISO 59020.</p>
+        <p class="rempty">Quedan fuera del conteo de arriba. Es la capacidad
+        de medir impactos, y el punto de partida hacia la medición comparable de ISO 59020.</p>
       </div>` : '';})()}
 
     ${(()=>{const cump = BLOCKS.filter(b=>b.iso===CUMP_A)
@@ -1931,41 +2084,30 @@ function buildReport(){
         <div class="ran">Lo que les exigen y lo que certifican <span class="rref">piso normativo y señales</span></div>
         ${obl.length?`<p class="small" style="margin-bottom:4px"><b>Por exigencia</b></p><ul class="rlist">${obl.map(li).join('')}</ul>`:''}
         ${vol.length?`<p class="small" style="margin:10px 0 4px"><b>Por decisión propia</b></p><ul class="rlist">${vol.map(li).join('')}</ul>`:''}
-        <p class="rempty">Esto se lee aparte del conteo de circularidad: cumplir la ley es el piso desde el que se mide,
+        <p class="rempty">Esto se lee aparte del conteo de circularidad. Cumplir la ley es el piso desde el que se mide,
         y certificar es una señal hacia el mercado. Las acciones concretas que hacen para cumplir sí están contadas
-        arriba, en el área que les corresponde. Referencias normativas revisadas a ${NORMATIVA_REV}.</p>
+        arriba, en el área que les corresponde.</p>
       </div>`;})()}
 
     ${S.libre.length ? `<div class="rarea">
       <div class="ran">${S.libre.length===1?'Acción que declararon en sus palabras':'Acciones que declararon en sus palabras'}</div>
       <ul class="rlist">${S.libre.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
       <p class="rempty">${S.libre.length===1?'Quedó registrada tal como la escribieron':'Quedan registradas tal como las escribieron'}.
-      No están ancladas a un área de la norma: eso se resuelve en la revisión del método.</p>
+      No están ancladas a un área de la norma. Eso se resuelve en una revisión posterior.</p>
     </div>` : ''}
 
-    ${(()=>{const sk=sumarKeys(); return sk.length?`<div class="rarea">
-      <div class="ran">Lo que les interesa sumar <span class="rref">áreas que les aplican y hoy no trabajan</span></div>
-      <ul class="rlist">${sk.map(k=>`<li>${actText(k)}</li>`).join('')}</ul></div>`:'';})()}
-
-    <h3 class="rh">2 · Cómo se organizan</h3>
-    <table class="rtab"><tr><th>Aspecto</th><th>Pregunta</th><th>Respuesta declarada</th></tr>
-      ${GQ.map(q=>{const v=(S.gest||{})[q.id]; return `<tr><td>${q.t}</td><td>${q.q}</td><td>${v?GL[v]:'sin responder'}</td></tr>`;}).join('')}
-    </table>
-    <p class="rempty" style="margin-top:6px">Estas respuestas no cambian el nivel ni el semáforo. Muestran cómo se lleva hoy lo que hacen.</p>
-
-    <h3 class="rh">3 · Lo que viene</h3>
+    <h3 class="rh">2 · Lo que viene</h3>
     <ul class="rlist">${proximos(N).map(t=>`<li>${t}</li>`).join('')}</ul>
-    <p class="rempty" style="margin-top:6px">Son pasos posibles que el método propone a partir de lo que la organización marcó y respondió.
-    No son una lectura de su capacidad ni una obligación.</p>
+    <p class="rempty" style="margin-top:6px">Son pasos posibles a partir de lo que la organización marcó.
+    La organización decide cuáles tomar.</p>
+    <p class="rempty">Este es el primer paso del camino de Mapa Circular. El camino completo, con las herramientas que vienen, está en ${WEB_URL}.</p>
 
     <p class="rfoot">Este informe registra lo que la organización declaró en esta sesión, ordenado según
-    las cinco áreas de acción de la ISO 59004. La norma incluye además orientación sobre la gestión de recursos, que no constituye un área de acción.
-    Es una autodeclaración: ningún tercero revisó lo declarado. El nivel y el semáforo son una escala del método
-    con umbrales provisorios.<br>
-    Las referencias normativas se revisaron a ${NORMATIVA_REV}: la normativa cambia, así que verifica su
-    vigencia antes de usar este informe como respaldo.<br>
+    las cinco áreas de acción de la ISO 59004. La norma incluye además orientación sobre la gestión de recursos. Es una autodeclaración. Ningún tercero revisó lo declarado.
+    El nivel y la profundidad son una escala construida con lo que la organización declaró.<br>
+    ${NORMAS_TXT} La normativa cambia. Verifica su vigencia antes de usar este informe como respaldo.<br>
     Mapa Circular · Punto de partida circular ${VERSION} · catálogo de ${CATALOGO_N} alternativas
-    (${CATALOGO_CIRC} circulares) · Social Renovable Latam SpA · powered by +Sustentable<br>
+    (${CATALOGO_CIRC} circulares) · Social Renovable Latam SpA · powered by +Sustentable · ${WEB_URL}<br>
     <span id="folioBox"></span></p>
   </div>`;
   go('Rep');
@@ -2001,7 +2143,7 @@ function tycHTML(){ return `<div class="tyc">
   <h4>Qué hacemos con el conjunto</h4>
   <p>Social Renovable usa las respuestas de forma agregada y anonimizada para producir informes
   sectoriales y territoriales, y puede cederlos o comercializarlos con terceros. En ese uso no
-  aparece tu organización: aparece el conjunto.</p>
+  aparece tu organización. Aparece el conjunto.</p>
   <h4>Consentimiento</h4>
   <p>Al pulsar «Acepto los términos y condiciones» autorizas ese tratamiento. Puedes retirar la
   autorización después, escribiendo a la dirección de contacto.</p>
@@ -2016,24 +2158,21 @@ function tycHTML(){ return `<div class="tyc">
   acción de ISO 59004.</p>
   <h4>El método</h4>
   <p>Método Valor Circular Aplicado, de Cristian Zegers Cádiz, operado por Social Renovable Latam
-  SpA. Versión del texto: ${TYC_VERSION}.</p>
+  SpA. Versión del texto ${TYC_VERSION}.</p>
 </div>`; }
 
-/* Enlace desde el paso 1: informar en el momento de la recolección no es lo mismo que
-   consentir. El consentimiento sigue ocurriendo en el botón de la puerta de descarga. */
+/* Enlace desde el paso 1, junto al botón de aceptación. v0.39 (A-07): el consentimiento
+   ocurre una sola vez, en la entrada, antes de pedir datos. Momento y texto pendientes de
+   revisión legal. */
 function verTyC(){
   const w = $('#tycVista');
   if(w){ w.remove(); return; }
   const d = document.createElement('div');
   d.id='tycVista'; d.innerHTML = tycHTML();
-  $('#s1 .nav').insertAdjacentElement('beforebegin', d);
+  $('#consent').insertAdjacentElement('beforebegin', d);
 }
 
 function renderGate(){
-  const w = $('#tycWrap');
-  if(w && !w.innerHTML) w.innerHTML = tycHTML();
-  if($('#mail')) $('#mail').value = S.correo || '';
-  if(S.tyc) $('#btyc').setAttribute('aria-pressed','true');
   /* Salida de moderación para el piloto: el botón de descarga de datos salió de la interfaz,
      y la serialización queda accesible solo con ?mod=1 en la URL. */
   const mb = $('#modbox');
@@ -2041,25 +2180,17 @@ function renderGate(){
     ? '<button class="btn ghost" onclick="exportJSON()">Exportar sesión (moderación)</button>' : '';
   chkGate();
 }
-const mailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((v||'').trim());
 function aceptaTyC(){
   const on = !S.tyc;
-  S.tyc = on ? {aceptado:true, version:TYC_VERSION, fecha:new Date().toISOString()} : null;
+  S.tyc = on ? {aceptado:true, version:TYC_VERSION, fecha:new Date().toISOString(), momento:'entrada'} : null;
   $('#btyc').setAttribute('aria-pressed', on ? 'true':'false');
-  chkGate();
+  chkPaso1();
 }
-/* El correo dejó de condicionar la descarga: es un opt-in para avisos de versión de pago y
-   funcionalidades nuevas. Solo bloquea si está escrito y mal formado, para no perder por un
-   dedazo un dato que la persona quiso dejar. Los términos siguen siendo obligatorios: son
-   condición de uso del instrumento, no autorización de tratamiento. */
+/* v0.41 · el recuadro de correo salió de esta pantalla (el correo se pedirá en otro punto).
+   Los términos se aceptan una sola vez, en la entrada; aquí solo se verifica que existan.
+   S.correo queda en el estado y en el payload (contacto.correo) para cuando se capture. */
 function chkGate(){
-  S.correo = ($('#mail') ? $('#mail').value : '').trim();
-  const escrito = S.correo.length > 0;
-  const malEscrito = escrito && !mailOk(S.correo);
-  $('#bprint').disabled = !S.tyc || malEscrito;
-  $('#gatewarn').textContent = S.tyc ? '' : 'Falta aceptar los términos y condiciones.';
-  $('#mailwarn').textContent = malEscrito ? 'Revisa el correo: falta el @ o el dominio.' : '';
-  S.optin = escrito && !malEscrito;
+  $('#bprint').disabled = !S.tyc;
 }
 /* ============================================================
    PUNTO ÚNICO DE ENVÍO — pendiente de implementación por desarrollo
@@ -2074,7 +2205,11 @@ const API_ENDPOINT = (window.MVCA_ENDPOINT || '');
 /* Desarrollo: fijar la URL aquí, o inyectarla antes de este script con
    <script>window.MVCA_ENDPOINT='https://...';</scr'+'ipt>. Vacío = no se envía nada. */
 const API_TIMEOUT  = 4000; /* techo de espera. Pasado esto se imprime sin folio. */
-const VERIFICA_URL = 'socialrenovable.cl/verifica';
+/* v0.48 · «se verifica en www.socialrenovable.cl» (CZ, 15-11-2026). Antes: socialrenovable.cl/verifica. */
+const VERIFICA_URL = 'www.socialrenovable.cl';
+/* v0.46 · web de Mapa Circular. Punto único: el informe, «Lo que viene» y el cierre de la
+   encuesta la toman de aquí. v0.48: CZ confirmó mapacircular.cl como dominio definitivo (15-11-2026). */
+const WEB_URL = 'mapacircular.cl';
 
 async function enviarSesion(evento){
   const payload = Object.assign({evento, sesionId:S.sesionId||null}, datosSesion());
@@ -2105,7 +2240,7 @@ function pintaFolio(){
        cuando tengas conexión estable.`;
   const scr = $('#folioScreen');
   if(scr) scr.innerHTML = S.folio
-    ? `Tu número de registro es <b class="mono">${esc(S.folio)}</b>. Guárdalo: sirve para que un tercero
+    ? `Tu número de registro es <b class="mono">${esc(S.folio)}</b>. Guárdalo. Sirve para que un tercero
        compruebe que este informe existe.` : '';
 }
 
@@ -2154,9 +2289,12 @@ function renderEnc(){
 function cerrarEnc(){
   S.encuesta.cerrada = new Date().toISOString();
   enviarSesion('encuesta');
-  $('#enc').innerHTML = `<div class="pull" style="border-color:var(--sello)">Gracias. Con esto
-  cerramos: tu informe ya está descargado y lo que respondiste nos sirve para seguir
-  mejorando la herramienta.</div>`;
+  /* v0.46 · el cierre deja de ser un fin muerto: nombra el camino y la salida a medida. */
+  $('#enc').innerHTML = `<div class="pull" style="border-color:var(--sello)">Gracias. Tu informe ya está
+  descargado y lo que respondiste nos sirve para seguir mejorando la herramienta.</div>
+  <p>Este fue el primer paso. El camino completo, con las herramientas que vienen, está en ${WEB_URL}.
+  Y si tu organización necesita una herramienta digital a su medida, también la desarrollamos.</p>
+  <div style="margin-top:18px"><a class="btn" href="https://${WEB_URL}" target="_blank" rel="noopener">Conoce el camino completo</a></div>`;
   $('#bencs').disabled = true;
   $('#bencs').textContent = 'Listo';
 }
@@ -2167,23 +2305,25 @@ function cerrarEnc(){
 function datosSesion(){
   const N = nivelCirc();
   return {
-    version: VERSION, catalogo: CATALOGO_N, normativaRevisada: NORMATIVA_REV,
+    /* payload 4 desde v0.46: v0.44 y v0.45 cambiaron `parametros` (semáforo D y bono)
+       sin subir la versión del esquema; quedó anotado como pendiente y aquí se salda. */
+    payload: 4, version: VERSION, catalogo: CATALOGO_N, normativaRevisada: NORMATIVA_REV,
     fecha: new Date().toISOString(), inicio: S.inicio, bloqueActual: cur,
     organizacion: {tipo:S.tipoorg, tamano:S.tam, rubro:S.rubro, pais:S.pais,
                    paisLac:S.paisLac, region:S.region, comuna:S.comuna},
     contacto: {correo:S.correo||'', consentimiento:S.tyc||null},
     encuesta: S.encuesta||{},
+    /* v0.49 · alcance e interesSumar quedan siempre vacíos: la pantalla ya no declara
+       aplicabilidad. Las claves se conservan por compatibilidad del esquema (payload 4). */
     marcas: S.marks, detalles: S.detalle, verificacionesExternas: S.verif||{}, alcance: S.scope, accionesLibres: S.libre,
-    gestion: S.gest||{},
-    resultado: {nivel:N.score, tramo:N.tramo, semaforo:N.sem, nivelPromedio:Number(N.avg.toFixed(2)),
-                porNivel:N.cnt, areasCubiertas:N.cubiertas, areasAplican:N.aplican},
-    interesSumar: Object.keys(S.sumar||{}).filter(k=>S.sumar[k]),
-    /* v0_36 · la herramienta termina en el semáforo y el nivel. Las claves de las etapas
-       siguientes se conservan vacías para no romper a quien ya lee este formato. */
-    prioridades: [], viabilidad: {}, ampliacionActores: [], tieneObjetivos: null,
-    objetivosDeclarados: [], calceManual: {}, objetivos: [], satelites: [],
-    agrupacionSatelites: null, objetivoVerificado: null, verificador: null, medicion: {},
-    primerPaso: null
+    resultado: {nivel:N.score, tramo:N.tramo, profundidad:N.prof.estado, profundidadPorNivel:N.prof.ef,
+                nivelPromedio:Number(N.avg.toFixed(2)), porNivel:N.cnt,
+                areasCubiertas:N.cubiertas, areasAplican:N.aplican,
+                puntos:Number(N.puntos.toFixed(2)), alternativas:N.alternativas,
+                cantidad:Number(N.cantidad.toFixed(3)), madurez:Number(N.madurez.toFixed(3)),
+                nivelBase:N.base, bonoVerificacion:N.bono, senalesVerificadas:N.senales},
+    parametros: {profundidad:PROF, nivel:{formula:'semaforo-d', pesos:UMB.pesos, pesoAmp:UMB.pesoAmp, n0:UMB.n0, bonoVerif:UMB.bonoVerif, bonoMax:UMB.bonoMax}},
+    interesSumar: Object.keys(S.sumar||{}).filter(k=>S.sumar[k])
   };
 }
 function exportJSON(){
@@ -2191,7 +2331,7 @@ function exportJSON(){
   const blob = new Blob([JSON.stringify(datos,null,2)], {type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'MVCA-T1-'+(S.rubro||'datos').toLowerCase().replace(/[^a-z]/g,'')+'-'+new Date().toISOString().slice(0,10)+'.json';
+  a.download = 'MVCA-T1-'+(S.rubro||'datos').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'')+'-'+new Date().toISOString().slice(0,10)+'.json';
   document.body.appendChild(a); a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 0);
 }
@@ -2209,13 +2349,12 @@ function renderFinale(){
   clearInterval(window._fNT);
   window._fNT = setInterval(()=>{n=Math.min(tot,n+step);el.textContent=n;if(n>=tot)clearInterval(window._fNT);},28);
   $('#fSub').textContent = tot===1
-    ? 'práctica reconocida y ordenada bajo ISO 59004'
-    : 'prácticas reconocidas y ordenadas bajo ISO 59004';
+    ? 'acción reconocida y ordenada bajo ISO 59004'
+    : 'acciones reconocidas y ordenadas bajo ISO 59004';
 
-  { const N=nivelCirc(); $('#fSem').innerHTML = semHTML(N); $('#fNivel').innerHTML = nivelHTML(N); window._N=N;
-    $('#fRead').innerHTML = N.n ? lecturaConjunta(N)+'<span class="prov">Lectura del método a partir de lo que marcaste. Los cortes son provisorios.</span>' : '';
+  { const N=nivelCirc(); $('#fProf').innerHTML = profHTML(N); $('#fNivel').innerHTML = nivelHTML(N); window._N=N;
+    $('#fRead').innerHTML = N.n ? lecturaConjunta(N)+'<span class="prov">Lectura a partir de lo que marcaste.</span>' : '';
     $('#fRead').style.display = N.n ? '' : 'none';
-    $('#fGest').innerHTML = gestHTML();
     $('#fSello').innerHTML = selloSVG(N,'res',150);
     $('#fNext').innerHTML = proximos(N).map(t=>`<li>${t}</li>`).join(''); }
   // barra de madurez (distribución por nivel) — solo circular
@@ -2228,30 +2367,21 @@ function renderFinale(){
   $('#fLeg').innerHTML = cnt.map((c,i)=>c
     ? `<span class="li"><span class="sw lv${i+1}"></span>${labs[i]} · <b>${c}</b></span>` : '').join('');
 
-  // cobertura por las 5 áreas ISO §6, respetando lo declarado en Alcance (VS-14)
-  const ISO = ['ISO 59004 §6.2','ISO 59004 §6.3','ISO 59004 §6.4','ISO 59004 §6.5','ISO 59004 §6.6'];
+  // cobertura por las 5 áreas de acción de ISO 59004, respetando lo declarado en Alcance (VS-14)
+  const ISO = ISO5;
   const areas = ISO.map(iso=>{
     const blocks = BLOCKS.filter(b=>b.iso===iso);
     const na = blocks.reduce((s,b)=>s+blockCount(b.id),0);
-    let st;
-    if(na>0) st='on';
-    else{
-      const sc = blocks.map(b=>S.scope[b.id]);
-      if(sc.every(x=>x==='na')) st='na';
-      else if(sc.some(x=>x==='no')) st='no';
-      else st='undef';
-    }
+    /* v0.49 · sin declaración de aplicabilidad: un área sin acciones queda simplemente sin acciones. */
+    const st = na>0 ? 'on' : 'undef';
     return {iso, isoName:blocks[0].isoName, n:na, st};
   });
   const covered = areas.filter(a=>a.st==='on').length;
-  const denom = areas.filter(a=>a.st==='on'||a.st==='no').length || covered;
-  $('#fCov').textContent = denom
-    ? `· ${covered} de ${denom} ${denom===1?'área donde aplicas':'áreas donde aplicas'}`
-    : '';
+  $('#fCov').textContent = `· ${covered} de ${areas.length} con acciones`;
 
   /* M4 · v0_18 ANULA la corrección introducida en v0_16.
      v0_15 usaba conteo absoluto; v0_16 lo cambió a proporción del área marcada para evitar que el
-     foco cayera siempre en las áreas grandes del catálogo (26 acciones en §6.2 contra 6 en §6.5).
+     foco cayera siempre en las áreas grandes del catálogo (26 acciones en «crear valor» contra 6 en «regenerar ecosistemas»).
      El problema es que la proporción tiene el sesgo inverso y peor de defender: un área de 6
      acciones se satura con dos marcas. Ninguna de las dos métricas es limpia, porque el denominador
      es una decisión de diseño del instrumento y no un hecho de la organización.
@@ -2263,19 +2393,19 @@ function renderFinale(){
     const matur = a => BLOCKS.filter(b=>b.iso===a.iso)
       .reduce((s,b)=>s+b.actions.reduce((z,_,j)=>z+(S.marks[b.id+'-'+j]||0),0),0);
     const top = onAreas.slice().sort((x,y)=> y.n-x.n || matur(y)-matur(x))[0];
-    $('#fFocus').innerHTML = `Donde más acciones tienes es en <b>${top.isoName.toLowerCase()}</b>
+    $('#fFocus').innerHTML = `Donde más acciones tienen es en <b>${top.isoName.toLowerCase()}</b>
       (${top.n}).`;
   } else $('#fFocus').textContent='';
 
   // mapa de cobertura (5 áreas ISO)
-  const cc = { on:a=>a.n+(a.n===1?' acción':' acciones'), no:()=>'—', na:()=>'fuera de tu operación', undef:()=>'sin definir' };
-  const cls = { on:'', no:'off', na:'na', undef:'undef' };
+  const cc = { on:a=>a.n+(a.n===1?' acción':' acciones'), undef:()=>'sin acciones' };
+  const cls = { on:'', undef:'undef' };
   const NIVL = ['','la hacen','la miden','la gestionan','en la estrategia'];
   let cov = areas.map(a=>{
     const dots=Math.min(5,a.n);
     const fila = (tag)=>`<${tag} class="covrow ${cls[a.st]}">
       <span class="cn">${a.isoName}</span>
-      <span class="dots">${Array.from({length:5},(_,i)=>`<i class="${i<dots?'on':''}" ${i<dots?`style="background:${({r:'var(--sem1)',a:'var(--sem2)',v:'var(--sem4)'})[(nivelCirc().areas.find(z=>z.iso===a.iso)||{}).col]||'var(--sello)'}"`:''}></i>`).join('')}</span>
+      <span class="dots">${Array.from({length:5},(_,i)=>`<i class="${i<dots?'on':''}"></i>`).join('')}</span>
       <span class="cc">${cc[a.st](a)}</span>
     </${tag}>`;
     if(a.st!=='on') return fila('div');
@@ -2285,7 +2415,7 @@ function renderFinale(){
       <ul class="l4list covl">${porNivel(acts).map(x=>`<li>${x.t} <span class="small" style="opacity:.7">· ${NIVL[x.v]}</span></li>`).join('')}</ul></details>`;
   }).join('');
   // Impacto como distinción complementaria (no cuenta como área de circularidad)
-  const imp = BLOCKS.filter(b=>b.iso==='MVCA · Medición').reduce((s,b)=>s+blockCount(b.id),0);
+  const imp = BLOCKS.filter(b=>b.iso===MED_A).reduce((s,b)=>s+blockCount(b.id),0);
   if(imp>0){
     cov += `<div class="covrow" style="border-top:1px dashed var(--line)">
       <span class="cn">Capacidad de medición · <span class="small" style="opacity:.7">habilitante</span></span>
@@ -2307,6 +2437,10 @@ function renderFinale(){
       <span class="cc">${x.ob?'nos lo exigen':'por decisión propia'}</span></div>`).join('');
   } else $('#fCumpBlock').style.display='none';
 }
+
+/* v0.46 · pinta WEB_URL en los enlaces estáticos del HTML (hoy, el de «Lo que viene» en 6f).
+   Los textos generados por plantilla la usan directo. */
+$$('a.weburl').forEach(a=>{ a.textContent = WEB_URL; a.href = 'https://'+WEB_URL; });
 
 </script>
 </body>
